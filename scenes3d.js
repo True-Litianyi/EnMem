@@ -56,7 +56,7 @@ function createStudioContext(container, { cameraPos, target = [0, 0, 0], fov = 3
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.maxPolarAngle = Math.PI * 0.485;
-  controls.minPolarAngle = 0.08;
+  controls.minPolarAngle = 0.015;
   controls.update();
 
   // Warm studio editorial illumination
@@ -1020,7 +1020,7 @@ function initOpc3D() {
 
   let sweepPhase = 0;
   const ctx = createStudioContext(container, {
-    cameraPos: [1.32, 1.48, 1.82],
+    cameraPos: [0.0, 2.75, 0.045],
     target: [0, 0.05, 0],
     fov: 35,
     localClipping: true,
@@ -1083,6 +1083,13 @@ function initOpc3D() {
   bladeRail.position.y = 0.006;
   wiperGroup.add(bladeRail);
 
+  const bladeTopBar = new THREE.Mesh(
+    new THREE.BoxGeometry(0.016, 0.014, SPAN_HALF * 2 + 0.18),
+    new THREE.MeshBasicMaterial({ color: PALETTE.burgundy, transparent: true, opacity: 0.90 }),
+  );
+  bladeTopBar.position.y = 0.105;
+  wiperGroup.add(bladeTopBar);
+
   // Worst hotspot pulsing target beacon at (0, y, 0)
   const beaconRing = new THREE.Mesh(
     new THREE.RingGeometry(0.11, 0.145, 40),
@@ -1131,7 +1138,7 @@ function initOpc3D() {
   const wipeSlider = document.getElementById('opc3d-wipe');
   const wipeVal = document.getElementById('opc3d-wipe-val');
   const modeBtns = Array.from(document.querySelectorAll('#opc3d-modes button'));
-  const camBtns = Array.from(document.querySelectorAll('#opc3d-cams button'));
+  const camBtns = Array.from(document.querySelectorAll('#opc3d-cams button[data-opc-cam]'));
   const layerBtns = Array.from(document.querySelectorAll('#opc3d-layers button'));
   const explodeBtn = document.getElementById('opc3d-explode');
 
@@ -1163,14 +1170,24 @@ function initOpc3D() {
     btn.addEventListener('click', () => {
       camBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       const c = btn.dataset.opcCam;
-      if (c === 'hotspot') {
-        camera.position.set(1.32, 1.48, 1.82);
+      if (c === 'top') {
+        camera.position.set(0.0, 2.75, 0.045);
         controls.target.set(0, 0.05, 0);
-      } else if (c === 'iso') {
-        camera.position.set(3.85, 3.65, 4.75);
-        controls.target.set(0, 0.12, 0);
-      } else if (c === 'top') {
-        camera.position.set(0.0, 3.15, 0.14);
+        exploded = false;
+        if (explodeBtn) {
+          explodeBtn.setAttribute('aria-pressed', 'false');
+          explodeBtn.textContent = 'Explode 3D Layers';
+        }
+      } else if (c === 'topfull') {
+        camera.position.set(0.0, 6.20, 0.10);
+        controls.target.set(0, 0.05, 0);
+        exploded = false;
+        if (explodeBtn) {
+          explodeBtn.setAttribute('aria-pressed', 'false');
+          explodeBtn.textContent = 'Explode 3D Layers';
+        }
+      } else if (c === 'hotspot') {
+        camera.position.set(1.32, 1.48, 1.82);
         controls.target.set(0, 0.05, 0);
       }
       controls.update();
@@ -1191,6 +1208,12 @@ function initOpc3D() {
       exploded = !exploded;
       explodeBtn.setAttribute('aria-pressed', String(exploded));
       explodeBtn.textContent = exploded ? 'Compact Stack' : 'Explode 3D Layers';
+      if (exploded && controls.getPolarAngle() < 0.28) {
+        camera.position.set(1.65, 1.75, 2.25);
+        controls.target.set(0, 0.14, 0);
+        controls.update();
+        camBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opcCam === 'hotspot')));
+      }
     });
   }
 
@@ -1200,7 +1223,7 @@ function initOpc3D() {
     .then((data) => {
       const [hx, hy] = data.hotspot_xy_um;
       const spec = [
-        { key: 'target_30', y0: 0.00, y1: 0.036, r0Col: 0xe8e2dd, optCol: 0xe8e2dd, emR0: 0xddd6d0, emOpt: 0xddd6d0, emInt: 0.42, op: 0.96, shadow: false, lift: 0.0 },
+        { key: 'target_30', y0: 0.00, y1: 0.036, r0Col: 0xddd6d0, optCol: 0xddd6d0, emR0: 0xd0c8c1, emOpt: 0xd0c8c1, emInt: 0.38, op: 0.96, shadow: false, lift: 0.0 },
         { key: 'pv_band_6', y0: 0.012, y1: 0.064, r0Col: 0xf4b6a8, optCol: 0xe7a3b0, emR0: 0xe89886, emOpt: 0xd68595, emInt: 0.34, op: 0.34, shadow: false, lift: 0.07 },
         { key: 'wafer_nom_5', y0: 0.038, y1: 0.092, r0Col: 0xf2957e, optCol: 0xcc6b79, emR0: 0xe37d64, emOpt: 0xb85866, emInt: 0.42, op: 0.62, shadow: false, lift: 0.14 },
         { key: 'opc_mask_101', y0: 0.140, y1: 0.180, r0Col: 0xe8cca8, optCol: 0xe8cca8, emR0: 0xd4b28a, emOpt: 0xd4b28a, emInt: 0.34, op: 0.40, shadow: false, lift: 0.28 },
