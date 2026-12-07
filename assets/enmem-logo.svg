@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#FAF6F3"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" stroke="#E2D9D2" stroke-width="2"/>
+
+  <!-- Left Hemisphere: Biological Memory Cortex & Explicit Audited Nodes -->
+  <path d="M59 24C44 24 32 33 29 45C22 48 18 56 20 65C17 74 21 84 29 88C32 98 43 104 57 104C59 104 60 103 60 101V27C60 25 59.5 24 59 24Z"
+        fill="#F4EAE0" stroke="#A67C52" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Clean well-spaced gyri curves + explicit bank traces (zero collision) -->
+  <path d="M35 42C41 42 46 38 48 33" stroke="#A67C52" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M27 64C34 62 39 63 43 66" stroke="#A67C52" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M34 86C41 85 46 88 49 94" stroke="#A67C52" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Deactivated stale rule ring (top) vs Active compiled memory anchor (bottom) -->
+  <circle cx="48" cy="49" r="4.2" fill="#FAF6F3" stroke="#C15D47" stroke-width="2.6"/>
+  <line x1="45" y1="52" x2="51" y2="46" stroke="#C15D47" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="47" y1="76" x2="59" y2="76" stroke="#4E7B6D" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="46" cy="76" r="4.5" fill="#4E7B6D"/>
+
+  <!-- Right Hemisphere: Bidirectional Cross-Encoder Matrix -->
+  <path d="M69 24C84 24 96 33 99 45C106 48 110 56 108 65C111 74 107 84 99 88C96 98 85 104 71 104C69 104 68 103 68 101V27C68 25 68.5 24 69 24Z"
+        fill="#F2DFE2" stroke="#8E3B46" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- All-to-All Encoder Attention Lattice (comfortably inset inside right lobe) -->
+  <g stroke="#8E3B46" stroke-width="2.1" stroke-opacity="0.72" stroke-linecap="round">
+    <line x1="76" y1="48" x2="92" y2="48"/>
+    <line x1="76" y1="48" x2="92" y2="64"/>
+    <line x1="76" y1="48" x2="92" y2="80"/>
+    <line x1="76" y1="64" x2="92" y2="48"/>
+    <line x1="76" y1="64" x2="92" y2="64"/>
+    <line x1="76" y1="64" x2="92" y2="80"/>
+    <line x1="76" y1="80" x2="92" y2="48"/>
+    <line x1="76" y1="80" x2="92" y2="64"/>
+    <line x1="76" y1="80" x2="92" y2="80"/>
+  </g>
+  <circle cx="76" cy="48" r="3.9" fill="#8E3B46"/>
+  <circle cx="76" cy="64" r="3.9" fill="#8E3B46"/>
+  <circle cx="76" cy="80" r="3.9" fill="#8E3B46"/>
+  <circle cx="92" cy="48" r="3.9" fill="#4E7B6D"/>
+  <circle cx="92" cy="64" r="4.5" fill="#4E7B6D"/>
+  <circle cx="92" cy="80" r="3.9" fill="#4E7B6D"/>
+
+  <!-- Central Corpus-Callosum Compilation Bridge -->
+  <line x1="64" y1="22" x2="64" y2="106" stroke="#4E7B6D" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="64,57 70,64 64,71 58,64" fill="#4E7B6D" stroke="#FAF6F3" stroke-width="2"/>
+</svg>
