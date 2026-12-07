@@ -693,7 +693,7 @@
         { name: "Static + Literal Rule", m1: 18.6, m2: 95.0, tok: "0 tok" },
         { name: "Static + Shifted ModalLR (FactorA)", m1: 81.8, m2: 94.0, tok: "QB 79.6%" },
         { name: "Frozen + DLC (Kernel)", m1: 57.5, m2: 76.8, tok: "0 tok" },
-        { name: "qwen3.8-flash-next (Contrastive ICL)", m1: 92.8, m2: 89.9, tok: "520 tok" },
+        { name: "Qwen3.8-100B (Contrastive ICL)", m1: 92.8, m2: 89.9, tok: "520 tok" },
         { name: "Compiled EnMem Sym. 2× (37 ms)", m1: 89.3, m2: 92.8, tok: "QB 88.8%", ours: true },
         { name: "Compiled EnMem Asym. (37 ms)", m1: 90.8, m2: 91.5, tok: "QB 90.4%", ours: true },
       ],
@@ -713,7 +713,7 @@
     litho_arena: {
       l1: "Unseen very_dense Top-1 Hit", l2: "Live Calibre Feasible Rate",
       rows: [
-        { name: "Random / Unmodified qwen3.8 Actor (17.63 nm)", m1: 44.4, m2: 81.3, tok: "+4.34 nm · 18.8% fail" },
+        { name: "Random / Unmodified Qwen3.8-100B Actor (17.63 nm)", m1: 44.4, m2: 81.3, tok: "+4.34 nm · 18.8% fail" },
         { name: "Matched Neural Surrogate (BCE+MSE, 15.3k)", m1: 73.0, m2: 79.7, tok: "Regret 1.088" },
         { name: "Matched Tabular GBDT Surrogate (78 feats)", m1: 78.4, m2: 89.6, tok: "Regret 0.848" },
         { name: "+ EnMem-VPE V4 (28.4h · 16.00 nm · Exploratory EV)", m1: 82.4, m2: 93.8, tok: "+5.97 nm · 6.25% fail", ours: true },
