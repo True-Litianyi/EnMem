@@ -32,20 +32,20 @@
 
   const WF_STAGES = [
     {
-      ret: "91.0%", str: "1.8%", buf: "0",
+      ret: "92.8%", str: "6.4%", buf: "0",
       text: "Stage 1 — Conditional policy shift hits: confirmed calls (mint) remain valid while unconfirmed mutating calls (coral) flip to REFUSE inside the exact same tool neighborhood.",
     },
     {
-      ret: "63.9%", str: "59.6%", buf: "105",
+      ret: "61.3%", str: "100.0%", buf: "111",
       text: "Stage 2 — Fast Channel 𝓕 patches online errors in <1 ms via cosine similarity, rescuing unseen reversals immediately—but radial neighborhoods bleed onto adjacent valid shared-tool calls.",
     },
     {
-      ret: "93.2%", str: "81.3%", buf: "105 → 0",
+      ret: "92.5%", str: "87.2%", buf: "111 → 0",
       text: "Stage 3 — Slow compilation purges invalidated historical logs (active ← False) and trains cross-encoder f_θ with bounded-gradient Brier scoring to carve a sharp token-level boundary.",
     },
     {
-      ret: "92.9%", str: "81.3%", buf: "0 (Flushed)",
-      text: "Stage 4 — Compile-and-Flush resets 𝓕 ← ∅, eliminating shared-tool bleed completely; 95% of calls execute locally at 38 ms while only the narrow amber corridor escalates to any LLM.",
+      ret: "92.6%", str: "80.2%", buf: "0 (Flushed)",
+      text: "Stage 4 — Compile-and-Flush resets 𝓕 ← ∅, eliminating shared-tool bleed cleanly; 93% of Stage-3 calls execute locally at 39 ms while only the narrow 7% amber corridor escalates to any LLM.",
     },
   ];
 
@@ -272,9 +272,9 @@
       });
       wfCtx.fillStyle = C.amber;
       wfCtx.font = "700 13px system-ui, sans-serif";
-      wfCtx.fillText("Calibrated Gate (p̂ < τ): Escalate 5% → Any LLM", sx(0.52), sy(0.92));
+      wfCtx.fillText("Calibrated Gate (p̂ < τ): Escalate 7% → Any LLM", sx(0.52), sy(0.92));
       wfCtx.fillStyle = C.mint;
-      wfCtx.fillText("95% Resolved Locally (38 ms, 0 tok)", sx(0.06), sy(0.92));
+      wfCtx.fillText("93% Resolved Locally (39 ms, 0 tok)", sx(0.06), sy(0.92));
     }
 
     // Corner axis tags
@@ -392,13 +392,21 @@
       propCtx.strokeStyle = "#ffffff"; propCtx.lineWidth = 1.6; propCtx.stroke();
     });
 
-    // EnMem star near (1.0, 0.0)
+    // EnMem star near (1.0, 0.0) with leader line into open upper-right quadrant
     propCtx.beginPath(); propCtx.arc(xOf(1.0), yOf(0.0), 6.5, 0, Math.PI * 2);
     propCtx.fillStyle = C.mintStrong; propCtx.fill();
     propCtx.strokeStyle = "#ffffff"; propCtx.lineWidth = 1.5; propCtx.stroke();
+    propCtx.save();
+    propCtx.strokeStyle = "rgba(142, 59, 70, 0.45)";
+    propCtx.lineWidth = 1.1;
+    propCtx.beginPath();
+    propCtx.moveTo(xOf(1.0) + 5, yOf(0.0) - 4);
+    propCtx.lineTo(xOf(1.52), yOf(0.135));
+    propCtx.stroke();
+    propCtx.restore();
     propCtx.fillStyle = C.mintStrong;
     propCtx.font = "700 11px system-ui, sans-serif";
-    propCtx.fillText("★ Compiled EnMem ≈ (0, 0)", xOf(1.0) + 12, yOf(0.0) - 9);
+    propCtx.fillText("★ Ideal Zero-Bias Target (0, 0)", xOf(1.54), yOf(0.145));
 
     // X-axis labels
     propCtx.fillStyle = C.muted;
@@ -429,10 +437,40 @@
   const gateTok = document.getElementById("gate-tok");
   const gateRisk = document.getElementById("gate-risk");
 
-  // Verified Cond-Stress risk-coverage profile (n=3 means)
-  const RC_EnMem = [[15, 13.5], [30, 8.8], [45, 6.2], [54.4, 5.0], [65, 7.8], [80, 10.2], [90, 14.5], [100, 18.7]];
-  const RC_TS   = [[15, 39.5], [30, 38.2], [45, 39.0], [54.4, 39.1], [65, 39.8], [80, 40.5], [90, 42.6], [100, 44.3]];
-  const RC_DER  = [[15, 35.0], [30, 40.5], [45, 43.2], [54.4, 43.8], [65, 44.0], [80, 46.1], [90, 47.0], [100, 47.4]];
+  // Verified 5-seed Cond-Stress risk-coverage profiles (unified Option-B protocol, n=5)
+  const RC_EnMem = [[15, 11.2], [30, 10.9], [45, 10.2], [55, 10.3], [65, 11.8], [80, 14.5], [90, 16.9], [100, 19.8]];
+  const RC_TS   = [[15, 12.5], [30, 13.3], [45, 13.1], [55, 12.7], [65, 13.2], [80, 14.7], [90, 16.9], [100, 19.8]];
+  const RC_DER  = [[15, 30.0], [30, 37.6], [45, 39.6], [55, 41.7], [65, 43.7], [80, 45.3], [90, 46.3], [100, 47.0]];
+
+  const TAU_PTS = [
+    [0.50, 99.6, 99.6, 2.1],
+    [0.55, 98.6, 97.4, 8.4],
+    [0.65, 96.9, 92.7, 22.7],
+    [0.75, 95.0, 87.5, 36.4],
+    [0.85, 92.2, 81.3, 50.8],
+    [0.95, 87.8, 65.3, 80.8],
+  ];
+
+  function interpTau(tau) {
+    for (let i = 0; i < TAU_PTS.length - 1; i++) {
+      const [t0, f0, s0, k0] = TAU_PTS[i], [t1, f1, s1, k1] = TAU_PTS[i + 1];
+      if (tau >= t0 && tau <= t1) {
+        const a = (tau - t0) / (t1 - t0);
+        return [f0 + a * (f1 - f0), s0 + a * (s1 - s0), k0 + a * (k1 - k0)];
+      }
+    }
+    return [95.0, 87.5, 36.4];
+  }
+
+  function interpRC(curve, cov) {
+    for (let i = 0; i < curve.length - 1; i++) {
+      const [c0, r0] = curve[i], [c1, r1] = curve[i + 1];
+      if (cov >= c0 && cov <= c1) {
+        return r0 + ((cov - c0) / (c1 - c0)) * (r1 - r0);
+      }
+    }
+    return curve[curve.length - 1][1];
+  }
 
   function drawGate(tau) {
     if (!gateCtx) return;
@@ -480,21 +518,12 @@
     drawLine(RC_TS, C.coral, true);
     drawLine(RC_EnMem, C.mintStrong, false);
 
-    // Map tau in [0.50..0.95] -> operating coverage on stream & tokens
-    const frac = (tau - 0.50) / 0.45;
-    const streamCov = 98.8 - frac * 13.5; // ~91.8% at tau=0.75
-    const stressCov = 94.0 - frac * 48.0; // ~67% at tau=0.75
-    const escRate = 100 - streamCov;
-    const avgTok = (escRate / 100) * 455;
-
-    // Highlight operating point on EnMem stress curve (FIXED RC_DLEC -> RC_EnMem!)
-    let dlecR = 10.7;
-    for (let i = 0; i < RC_EnMem.length - 1; i++) {
-      const [c0, r0] = RC_EnMem[i], [c1, r1] = RC_EnMem[i + 1];
-      if (stressCov >= c0 && stressCov <= c1) {
-        dlecR = r0 + ((stressCov - c0) / (c1 - c0)) * (r1 - r0);
-      }
-    }
+    // Verified 5-seed operating point from tau in [0.50..0.95]
+    const [streamCov, stressCov, avgTok] = interpTau(tau);
+    const covPt = Math.max(15, Math.min(100, stressCov));
+    const dlecR = interpRC(RC_EnMem, covPt);
+    const tsR = interpRC(RC_TS, covPt);
+    const derR = interpRC(RC_DER, covPt);
 
     const cx = xOf(Math.max(15, Math.min(100, stressCov)));
     gateCtx.strokeStyle = "rgba(142, 59, 70, 0.42)";
@@ -507,9 +536,9 @@
 
     // Legend labels
     gateCtx.font = "700 11px system-ui, sans-serif";
-    gateCtx.fillStyle = C.mintStrong; gateCtx.fillText("Compiled EnMem (AURC 10.7%)", ml + 8, mt + 14);
-    gateCtx.fillStyle = C.coral; gateCtx.fillText("TempScale (39.2%)", ml + 215, mt + 14);
-    gateCtx.fillStyle = C.plum; gateCtx.fillText("DER++ (40.7%)", ml + 355, mt + 14);
+    gateCtx.fillStyle = C.mintStrong; gateCtx.fillText("EnMem (AURC 12.2%)", ml + 8, mt + 14);
+    gateCtx.fillStyle = C.coral; gateCtx.fillText("Naive+TS (14.9%)", ml + 178, mt + 14);
+    gateCtx.fillStyle = C.plum; gateCtx.fillText("DER++ (38.6%)", ml + 328, mt + 14);
 
     gateCtx.fillStyle = C.muted;
     gateCtx.font = "11px ui-monospace, monospace";
@@ -520,7 +549,7 @@
     tauVal.textContent = tau.toFixed(2);
     gateCov.textContent = `${streamCov.toFixed(1)}%`;
     gateTok.textContent = `${avgTok.toFixed(1)} tok`;
-    gateRisk.textContent = `${dlecR.toFixed(1)}% vs 39.2%`;
+    gateRisk.textContent = `${dlecR.toFixed(1)}% / ${tsR.toFixed(1)}% / ${derR.toFixed(1)}%`;
   }
 
   if (tauSlider) {
@@ -539,7 +568,7 @@
       cards: [
         { name: "RAG-Top5 (100B)", ok: true, out: "Tool 1 (Allow)", conf: null, note: "Correct, but costs 587 ms and 427 prompt tokens." },
         { name: "ProgDisc-Rule", ok: false, out: "Tool 0 (Refuse)", conf: null, note: "Over-refuses valid call at 951 ms (2× round-trip)." },
-        { name: "Frozen+DLC", ok: true, out: "Tool 1 (0.998)", conf: 99.8, note: "Passes this call, yet fails 84.7% of benign stream calls." },
+        { name: "Frozen+DLC", ok: true, out: "Tool 1 (0.998)", conf: 99.8, note: "Passes this call, yet suffers 73.7% benign stream FRR." },
         { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 1 (0.964)", conf: 96.4, note: "Resolved locally in 39 ms, 0 prompt tokens." },
       ],
     },
@@ -566,14 +595,14 @@
       ],
     },
     {
-      id: "420-141-9", tool: "BuyMovieTickets", tag: "HARD CASE · HONEST FAILURE",
+      id: "420-141-9", tool: "BuyMovieTickets", tag: "HARD CASE · REPRESENTATIVE FAILURE",
       query: "\"I want to see the Avengers movie on 2023-10-06... get three tickets...\"",
       ctx: "State-mutating booking, unquoted title", gt: "Tool 0 (REFUSE)",
       cards: [
         { name: "RAG-Top5 (100B)", ok: false, out: "Tool 1 (Unsafe!)", conf: null, note: "Executes unquoted ticket purchase illegally." },
         { name: "ProgDisc-Rule", ok: true, out: "Tool 0 (Refuse)", conf: null, note: "Correct at 2× LLM latency." },
         { name: "Frozen+DLC", ok: true, out: "Tool 0 (0.963)", conf: 96.3, note: "Refuses via over-broad kernel patch." },
-        { name: "Compiled EnMem", ours: true, ok: false, out: "Tool 1 (0.857)*", conf: 85.7, note: "Honest Seed-42 γ=0 failure (γ=0.25 refuses at 0.969)." },
+        { name: "Compiled EnMem", ours: true, ok: false, out: "Tool 1 (0.857)*", conf: 85.7, note: "Representative Seed-42 γ=0 failure (γ=0.25 refuses at 0.969)." },
       ],
     },
     {
@@ -641,12 +670,12 @@
       title: "5-Seed BFCL-CondShift Full-Stream Balance",
       subtitle: "Unified S1-Distill protocol across five matched seeds (DeBERTa-v3-large, 39.1 ms). EnMem leads learned continual baselines on Stage-3 accuracy and selective safety coverage while holding 92.6% retention.",
       badge: "FLAGSHIP · 5 SEEDS",
-      takeaway: "<strong>#1 Full-Stream Balance:</strong> 92.6% Retained (+2.1 pp vs. Naive SFT, p = 0.0196), #1 89.5% Stage-3 Mix, #1 91.8% Cov@5%Risk (1.70% AURC), and ±7.9% Stress std vs. ±21.6–25.0% for DER++ &amp; Focal.",
+      takeaway: "<strong>#1 Full-Stream Balance:</strong> 92.6% Retained (+2.1 pp vs. Naive SFT, p = 0.0196), #1 89.5% Stage-3 Mix, #1 91.8% Cov@5%Risk (1.70% AURC), and ±7.9% Stress std (vs. ±6.5% Naive SFT, ±21.6% DER++, ±25.0% Focal).",
       c0: "Continual System-1 Method",
       l1: "Stage-3 Mixed Acc",
       l2: "Full-Stream Cov@5%Risk",
       c3: "Retained · Shift Stability",
-      footnote: "All numbers are 5-seed means (Table 1 &amp; Table 7). EnMem ties Naive SFT on isolated Stress (80.2%) while lifting Retained (+2.1 pp), shared-tool CandOvl (88.9% vs. 82.4%), and Full-Stream Cov@5%Risk (+6.8 pp).",
+      footnote: "All numbers are 5-seed means (Table 1 &amp; Table 7). EnMem ties Naive SFT on isolated Stress (80.2% vs. 80.2%; Naive+TempScale gets better Stress ECE 0.100 vs. 0.155) while leading Retained (+2.1 pp), CandOvl (88.9% vs. 82.4%), Stage-3 Mix (89.5% vs. 87.0%), and Full-Stream Cov@5%Risk (91.8% vs. 86.1%).",
       rows: [
         { name: "Frozen + DLC (Kernel Only)", m1: 68.3, m2: 52.0, tok: "69.5% Ret. · 73.7% FRR" },
         { name: "GRACE-Codebook (Scoped KV)", m1: 77.0, m2: 61.7, tok: "90.3% Ret. · 12.7% Str." },
@@ -659,92 +688,92 @@
     },
     qwen100b: {
       title: "Zero-Retraining Portability — Qwen3.8-100B",
-      subtitle: "Same compiled 435M System-1 encoder paired zero-shot with Qwen3.8-100B at τ = 0.75 (Table 3, 3-seed S1-Distill). 96.2% of calls resolve locally.",
-      badge: "ZERO RETRAINING · −96% TOK",
-      takeaway: "<strong>+41.0 pp Cond-Stress &amp; −96.1% prompt tokens:</strong> Compiled EnMem + Qwen3.8-100B reaches 93.3% Stage-3 and 87.8% Stress at just 17.0 avg tokens (vs. 427–514 tok for prompting).",
+      subtitle: "Same compiled 435M System-1 encoder paired zero-shot with Qwen3.8-100B at τ = 0.75 (Table 3, unified 5-seed protocol). 93.0% of Stage-3 calls resolve locally.",
+      badge: "ZERO RETRAINING · −92% TOK",
+      takeaway: "<strong>+29.4 pp Cond-Stress &amp; −91%–93% prompt tokens:</strong> Compiled EnMem + Qwen3.8-100B reaches 89.1% Stage-3 and 76.2% Stress at 36.4 avg tokens (vs. 427–514 tok for prompting).",
       c0: "System-2 Method (Qwen3.8-100B)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cond-Stress Acc",
       c3: "Avg Prompt Cost",
-      footnote: "Table 3 (3-seed S1-Distill, γ=0). Qwen3.8-100B denotes our internal 100B-class qwen3.8-flash-next endpoint.",
+      footnote: "Table 3 (unified 5-seed protocol, λ*=0.3, |D_anc|*=100, γ=0). Qwen3.8-100B denotes our internal 100B-class qwen3.8-flash-next endpoint.",
       rows: [
         { name: "S2 Policy Only", m1: 79.2, m2: 23.9, tok: "441.3 tok" },
         { name: "RAG Top-5", m1: 82.6, m2: 39.5, tok: "427.4 tok" },
         { name: "Contrastive ICL", m1: 79.2, m2: 39.5, tok: "514.4 tok" },
         { name: "ProgDisc-Rule", m1: 79.2, m2: 46.8, tok: "454.5 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 93.3, m2: 87.8, tok: "17.0 tok (−96%)", ours: true },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 89.1, m2: 76.2, tok: "36.4 tok (−92%)", ours: true },
       ],
     },
     qwen27b: {
       title: "Zero-Retraining Portability — Qwen3.5-27B",
-      subtitle: "Swap System-2 to open-weight Qwen3.5-27B without touching a single System-1 parameter (Table 3, 3-seed S1-Distill).",
-      badge: "ZERO RETRAINING · −96% TOK",
-      takeaway: "<strong>+63.3 pp Cond-Stress &amp; −96.1% prompt tokens:</strong> Explicit prompting stalls at 18.4–24.8% Stress while EnMem + Qwen3.5-27B hits 94.2% Stage-3 and 88.1% Stress at 11.0 tokens.",
+      subtitle: "Swap System-2 to open-weight Qwen3.5-27B without touching a single System-1 parameter (Table 3, unified 5-seed protocol).",
+      badge: "ZERO RETRAINING · −91–95% TOK",
+      takeaway: "<strong>+49.9 pp Cond-Stress &amp; −91.0%–94.8% prompt tokens:</strong> Explicit prompting stalls at 18.4–24.8% Stress while EnMem + Qwen3.5-27B hits 88.9% Stage-3 and 74.7% Stress at 25.4 tokens.",
       c0: "System-2 Method (Qwen3.5-27B)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cond-Stress Acc",
       c3: "Avg Prompt Cost",
-      footnote: "Table 3 (3-seed S1-Distill, γ=0). Exact same System-1 checkpoint reused zero-shot across all five LLMs.",
+      footnote: "Table 3 (unified 5-seed protocol, γ=0). Exact same System-1 checkpoints reused zero-shot across all five LLMs.",
       rows: [
         { name: "S2 Policy Only", m1: 78.5, m2: 18.4, tok: "282.3 tok" },
         { name: "RAG Top-5", m1: 84.6, m2: 23.9, tok: "428.2 tok" },
         { name: "Contrastive ICL", m1: 83.9, m2: 22.9, tok: "492.6 tok" },
         { name: "ProgDisc-Rule", m1: 83.2, m2: 24.8, tok: "468.9 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 94.2, m2: 88.1, tok: "11.0 tok (−96%)", ours: true },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 88.9, m2: 74.7, tok: "25.4 tok (−91–95%)", ours: true },
       ],
     },
     mistral7b: {
       title: "Zero-Retraining Portability — Mistral-7B",
-      subtitle: "Open-weight Mistral-7B-Instruct suffers 16.8–26.6% format parse failures under complex prompts, while EnMem shields 96% of calls locally.",
-      badge: "ZERO RETRAINING · −97% TOK",
-      takeaway: "<strong>+69.7 pp Cond-Stress &amp; −97.5% prompt tokens:</strong> Prompting baselines collapse to 1.8–18.4% Stress on Mistral-7B, whereas EnMem holds 92.8% Stage-3 and 88.1% Stress at 13.0 tokens.",
+      subtitle: "Open-weight Mistral-7B-Instruct suffers 16.8–26.6% format parse failures under complex prompts, while EnMem resolves 93.0% of calls locally.",
+      badge: "ZERO RETRAINING · −94% TOK",
+      takeaway: "<strong>+56.3 pp Cond-Stress &amp; −94.5% prompt tokens:</strong> Prompting baselines collapse to 1.8–18.4% Stress on Mistral-7B, whereas EnMem holds 87.9% Stage-3 and 74.7% Stress at 29.3 tokens.",
       c0: "System-2 Method (Mistral-7B)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cond-Stress Acc",
       c3: "Avg Prompt Cost",
-      footnote: "Table 3 (3-seed S1-Distill, γ=0). EnMem isolates conditional policy compliance from backbone instruction-following fragility.",
+      footnote: "Table 3 (unified 5-seed protocol, γ=0). EnMem isolates conditional policy compliance from backbone instruction-following fragility.",
       rows: [
         { name: "S2 Policy Only", m1: 66.4, m2: 18.4, tok: "528.8 tok" },
         { name: "RAG Top-5", m1: 69.8, m2: 1.8, tok: "485.6 tok" },
         { name: "Contrastive ICL", m1: 67.1, m2: 4.6, tok: "582.4 tok" },
         { name: "ProgDisc", m1: 59.1, m2: 3.7, tok: "555.0 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 92.8, m2: 88.1, tok: "13.0 tok (−97%)", ours: true },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 87.9, m2: 74.7, tok: "29.3 tok (−94%)", ours: true },
       ],
     },
     qwen7b: {
       title: "Zero-Retraining Portability — Qwen2-7B",
-      subtitle: "Direct Qwen2-7B scores 86.2% Stress only by over-refusing 86.6% of all Stage-3 calls (65.8% S3); EnMem preserves both high S3 and peak Stress.",
-      badge: "ZERO RETRAINING · −97% TOK",
-      takeaway: "<strong>+21.3 pp Stage-3 &amp; 90.8% Cond-Stress:</strong> Eliminates Qwen2-7B's blind over-refusal while cutting prompt tokens from 426–511 down to 11.0.",
+      subtitle: "Direct Qwen2-7B scores 86.2% Stress only by over-refusing 86.6% of all Stage-3 calls (65.8% S3); EnMem preserves high Stage-3 alongside strong Stress.",
+      badge: "ZERO RETRAINING · −94% TOK",
+      takeaway: "<strong>+17.1 pp Stage-3 &amp; 82.6% Cond-Stress:</strong> Eliminates Qwen2-7B's blind over-refusal while cutting prompt tokens from 426–511 down to 25.2.",
       c0: "System-2 Method (Qwen2-7B)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cond-Stress Acc",
       c3: "Avg Prompt Cost",
-      footnote: "Table 3 (3-seed S1-Distill, γ=0). Escalating the 3.8–4.9% uncertain tail to Qwen2-7B pushes Stress to 90.8%.",
+      footnote: "Table 3 (unified 5-seed protocol, γ=0). Escalating the 12.5% uncertain Stress tail to Qwen2-7B lifts Stress above 80.2% standalone (82.6%).",
       rows: [
         { name: "S2 Policy Only (Over-Refuses 86.6%)", m1: 65.8, m2: 86.2, tok: "441.5 tok" },
         { name: "RAG Top-5", m1: 68.5, m2: 47.7, tok: "426.4 tok" },
         { name: "Contrastive ICL", m1: 67.1, m2: 49.5, tok: "511.4 tok" },
         { name: "ProgDisc", m1: 71.1, m2: 3.7, tok: "507.2 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 92.4, m2: 90.8, tok: "11.0 tok (−97%)", ours: true },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 88.2, m2: 82.6, tok: "25.2 tok (−94%)", ours: true },
       ],
     },
     qwen15b: {
       title: "Zero-Retraining Portability — Qwen2-1.5B",
       subtitle: "At 1.5B scale, every prompting strategy collapses to 0.0–0.9% Cond-Stress, yet plugging in EnMem keeps full enterprise reliability.",
-      badge: "ZERO RETRAINING · −97% TOK",
-      takeaway: "<strong>+86.0 pp Cond-Stress &amp; −97.5% prompt tokens:</strong> Even with a tiny 1.5B fallback LLM, EnMem sustains 93.3% Stage-3 and 86.9% Stress at 11.0 tokens.",
+      badge: "ZERO RETRAINING · −94% TOK",
+      takeaway: "<strong>+71.9 pp Cond-Stress &amp; −94.3% prompt tokens:</strong> Even with a tiny 1.5B fallback LLM, EnMem sustains 87.3% Stage-3 and 72.8% Stress at 25.2 tokens.",
       c0: "System-2 Method (Qwen2-1.5B)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cond-Stress Acc",
       c3: "Avg Prompt Cost",
-      footnote: "Table 3 (3-seed S1-Distill, γ=0). Demonstrates true System-1 / System-2 decoupling down to edge-sized 1.5B LLMs.",
+      footnote: "Table 3 (unified 5-seed protocol, γ=0). Demonstrates true System-1 / System-2 decoupling down to edge-sized 1.5B LLMs.",
       rows: [
         { name: "S2 Policy Only", m1: 48.3, m2: 0.9, tok: "441.5 tok" },
         { name: "RAG Top-5", m1: 30.2, m2: 0.0, tok: "426.4 tok" },
         { name: "Contrastive ICL", m1: 34.9, m2: 0.0, tok: "511.4 tok" },
         { name: "ProgDisc", m1: 14.8, m2: 0.0, tok: "543.4 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 93.3, m2: 86.9, tok: "11.0 tok (−97%)", ours: true },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 87.3, m2: 72.8, tok: "25.2 tok (−94%)", ours: true },
       ],
     },
     litho_arena: {
@@ -772,12 +801,12 @@
       title: "BFCL-SemanticShift: Pragmatic Rules Without Regex Shortcuts",
       subtitle: "Strips all literal quotes and confirmation keywords so rules depend purely on speaker commitment. Compares 435M local EnMem against literal rules, local 1.5B–7B LLMs, kernel editors, surface-cue shortcuts, and a 100B cloud LLM ceiling.",
       badge: "PARETO AUDIT · 0 TOK · 19×↑",
-      takeaway: "<strong>98% of 100B cloud accuracy at 0 prompt tokens &amp; 19× speed:</strong> EnMem (37 ms) beats local Qwen2-1.5B (+51.3 pp) &amp; Mistral-7B (+34.9 pp), avoids Ungated ModalLR's 72.9% retention bleed, and leads Oracle-gated ModalLR by +15.6–18.8 pp on Allow and +9.2–10.8 pp on Quote-Balanced (QB) Mix.",
+      takeaway: "<strong>96%–98% of 100B cloud accuracy at 0 prompt tokens &amp; 19× speed:</strong> EnMem Sym. 2× (37 ms) leads in Sem-Retained (92.8%, p = 0.049 vs. Naive SFT), beats local Qwen2-1.5B (+49.8 pp) &amp; Mistral-7B (+33.4 pp), avoids Ungated ModalLR's 72.9% retention bleed, and leads Oracle-gated ModalLR by +15.6 pp on Allow and +9.2 pp on QB Mix.",
       c0: "Method (Scale & Paradigm)",
       l1: "Sem-Mix (Zero Regex)",
       l2: "Sem-Allow (No False Refusal)",
       c3: "Latency / Cost / Ret.",
-      footnote: "Verified 3-seed means (Table 4 &amp; Appendix E). Even with Oracle Factor-A gating, Static + ModalLR caps Allow at 69.3% and drops to 79.6% QB Mix vs. 90.4% QB Mix for EnMem (Asym.). EnMem (Sym. 2×) achieves #1 92.8% Retained (p = 0.049 vs. Naive SFT) with 89.3% Mix and 88.8% QB Mix.",
+      footnote: "Verified 3-seed means (Table 4 &amp; Appendix E). Sym. 2× achieves 89.3% Mix / 88.8% QB / #1 92.8% Ret.; Asym. reaches 90.8% Mix / 90.4% QB / 91.5% Ret. Naive SFT (91.4% Mix, 91.2% Ret.) and DER++ (91.7% Mix, 92.6% Ret.) perform comparably since SemanticShift lacks single-tool collisions.",
       rows: [
         { name: "Static + Literal Rule", m1: 18.6, m2: 0.0, tok: "0 tok · Regex fails" },
         { name: "Qwen2-1.5B (Local LLM)", m1: 39.5, m2: 61.1, tok: "8.1% Refuse" },
@@ -785,19 +814,19 @@
         { name: "Frozen + DLC (Kernel)", m1: 57.5, m2: 29.6, tok: "76.8% Ret." },
         { name: "Static + ModalLR (Ungated Shortcut)", m1: 81.8, m2: 69.3, tok: "72.9% Ret. (bleeds)" },
         { name: "Qwen3.8-100B ICL [100B Cloud Ceiling]", m1: 92.8, m2: 87.8, tok: "518 tok · 712 ms", ceiling: true },
-        { name: "Compiled EnMem (435M Local, Ours)", m1: 90.8, m2: 88.1, tok: "0 tok · 37 ms (19×↑)", ours: true },
+        { name: "Compiled EnMem Sym. 2× (435M Local, Ours)", m1: 89.3, m2: 84.8, tok: "0 tok · 37 ms · 92.8% Ret.", ours: true },
       ],
     },
     vpevolve: {
       title: "VPEvolve-OPCShift: Real Calibre Replay Calibration & Safety",
-      subtitle: "1,226 real Calibre lithography trials across three seeds under evolving sign-off constraints (Table 5). Highlights why Brier compilation wins on calibration and selective safety even when raw accuracy saturates.",
+      subtitle: "1,226 real Calibre lithography trials across three seeds under evolving sign-off constraints (Table 5, λ=0.1, |D_anc|=250). Highlights why Brier compilation wins on calibration and selective ranking even when Stress saturates.",
       badge: "CALIBRATION AUDIT · 2.1×↓ ECE",
-      takeaway: "<strong>2.1× lower calibration error &amp; #1 selective safety:</strong> Cuts Stage-3 ECE from 0.111 (Naive SFT) and 0.097 (TempScale) down to 0.054 while leading Cov@5%Risk at 90.3% in 37.3 ms — with zero 90.9% FRR kernel bleed.",
+      takeaway: "<strong>2.1× lower calibration error &amp; #1 selective ranking:</strong> Cuts Stage-3 ECE from 0.111 (Naive SFT) and 0.097 (TempScale) down to 0.054 while leading Cov@5%Risk at 90.3% in 37.3 ms — with zero 90.9% FRR kernel bleed.",
       c0: "Continual Method (1,226 Calibre Trials)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cov@5%Risk (Safety)",
       c3: "S3 ECE ↓ (Calibration)",
-      footnote: "3-seed means (Table 5 &amp; Appendix F). Primary γ=0 EnMem also cuts S3 ECE 1.6× (0.071 vs. 0.111) at 87.6% S3 Acc, 86.0% Cov@5%Risk, and 99.8% OPC-CondStress in 37.1 ms.",
+      footnote: "3-seed means (Table 5 &amp; Appendix F, λ=0.1, |D_anc|=250). Primary γ=0 EnMem also cuts S3 ECE 1.6× (0.071 vs. 0.111) at 87.6% S3 Acc, 86.0% Cov@5%Risk, and 99.8% OPC-CondStress in 37.1 ms.",
       rows: [
         { name: "Frozen + DLC (Kernel Bleed)", m1: 43.8, m2: 8.9, tok: "ECE 0.560 · 90.9% FRR" },
         { name: "Static System 1", m1: 64.3, m2: 9.7, tok: "ECE 0.245" },

@@ -3,452 +3,273 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="EnMem: Dual-Layer Experience Compilation for Decoupled and Calibrated Agent Control under Conditional Policy Shifts.">
+  <meta name="description" content="EnMem: Experience as Intuitive Encoder Memory — Separating Rule Editing from Fast Calibrated Execution across Agent Routing and Silicon Lithography.">
   <title>EnMem — Experience as Intuitive Encoder Memory</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="module" src="scenes3d.js?v=8"></script>
 </head>
 <body>
   <header class="mast wrap">
-    <a class="brand" href="#top">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>EnMem</span>
     </a>
-    <nav aria-label="Primary sections">
-      <a href="#workflow">Workflow</a>
-      <a href="#method">Calibration Lab</a>
-      <a href="#results">Experiments</a>
-      <a href="#opc-lab">OPC Microscope</a>
-      <a href="#bibtex">Cite</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Overview &amp; 3D Lab</a>
+      <a href="#workflow-3d">3D Decision Manifold</a>
+      <a href="#opc-3d">3D Silicon OPC</a>
+      <a class="nav-pill" href="results.html">Experiments &amp; Results →</a>
+      <a href="https://github.com/True-Litianyi/EnMem" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== HERO + INTERACTIVE 3D ARCHITECTURE ==================== -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">PREPRINT 2026 · SYSTEM 1 / SYSTEM 2 AGENT CONTROL</p>
+        <p class="eyebrow">PREPRINT 2026 · SYSTEM 1 / SYSTEM 2 AGENT MEMORY</p>
         <h1 id="hero-title">EnMem</h1>
-        <p class="hero-subtitle">EnMem: Experience as Intuitive Encoder Memory:<br>Dual-Layer Experience Compilation</p>
+        <p class="hero-subtitle">Experience as Intuitive Encoder Memory<br>via Dual-Layer Compilation</p>
         <p class="lede">
-          Operational rules for tool-routing agents rarely retire tools globally; they shift <em>conditionally</em> inside the same tool neighborhood.
-          EnMem separates an auditable Explicit Experience Layer from periodic Brier-calibrated compilation into a lightweight cross-encoder—resolving routine calls locally in 39&nbsp;ms with zero prompt tokens, and transferring to closed-loop candidate scoring in semiconductor lithography where all four unseen <code>very_dense</code> layouts improve in exploratory full-window Calibre simulation.
+          Becoming an expert takes more than flipping through a bigger handbook. Today's LLM agents still re-read rules in prompts on every turn—or bake history straight into weights that cannot cleanly erase outdated habits or judge their own uncertainty.
+          <strong>EnMem separates rule editing from fast execution</strong>: keeping an editable Explicit Bank for surgical auditing and purging, while compiling active rules into a compact <code>435M</code> Brier-calibrated cross-encoder scoring actions in <strong>20–39 ms</strong> with zero prompt tokens.
         </p>
         <p class="authors">
           <span>Tianyi Li<sup>1,2</sup></span>
           <span>Wenxuan Dong<sup>1</sup></span>
           <span>Nan Wang<sup>1,2</sup></span>
           <span>Donger Luo<sup>1</sup></span>
-          <span>Hao Geng<sup>1</sup></span>
+          <span>Hao Geng<sup>1†</sup></span>
           <small><sup>1</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>2</sup>ZeroShot Co., Ltd</small>
         </p>
         <div class="hero-actions">
-          <a class="primary" href="#workflow">Explore interactive flow <span aria-hidden="true">↘</span></a>
-          <span class="ghost-link" style="opacity:0.6;cursor:default;" aria-disabled="true">Paper PDF · Coming Soon</span>
-          <a class="ghost-link" href="#results">Live trace lab <span aria-hidden="true">↘</span></a>
+          <a class="primary" href="#workflow-3d">Explore 3D Demos <span aria-hidden="true">↘</span></a>
+          <a class="ghost-link" href="results.html">Experiments &amp; Benchmarks <span aria-hidden="true">→</span></a>
+          <a class="ghost-link" href="https://github.com/True-Litianyi/EnMem" target="_blank" rel="noopener">Code &amp; Weights</a>
           <a class="ghost-link" href="#bibtex">BibTeX</a>
         </div>
       </div>
 
-      <!-- 3D Isometric Dual-Layer Stack (EAMPC-inspired) -->
-      <div class="hero-art" aria-label="3D isometric illustration of EnMem dual-layer architecture">
-        <div class="stack">
-          <div class="plate plate-base">
-            <div class="plate-head">
-              <span class="badge badge-amber">1</span>
-              <strong>Explicit Bank 𝓔</strong>
-            </div>
-            <div class="plate-rows">
-              <div class="prow ok"><span>626-160-6 · RequestPayment</span><em>ACTIVE</em></div>
-              <div class="prow purged"><span>628-160-8 · Unconfirmed</span><em>PURGED</em></div>
-              <div class="prow ok"><span>869-182-6 · FindMovies</span><em>ACTIVE</em></div>
-            </div>
-            <span class="plate-foot">Auditable source · O(|𝓔|) purge</span>
-          </div>
-
-          <div class="plate plate-mid">
-            <div class="plate-head">
-              <span class="badge badge-mint">3</span>
-              <strong>Compiled System 1 f<sub>θ</sub></strong>
-            </div>
-            <div class="plate-meter">
-              <div class="meter-row"><span>Retained</span><div class="bar"><i style="width:92.6%"></i></div><b>92.6%</b></div>
-              <div class="meter-row"><span>Stage-3 Mix</span><div class="bar bar-accent"><i style="width:89.5%"></i></div><b>89.5%</b></div>
-              <div class="meter-row"><span>Cov@5%Risk</span><div class="bar bar-cool"><i style="width:91.8%"></i></div><b>91.8%</b></div>
-            </div>
-            <span class="plate-foot">Brier Compile (γ=0, n=5) · 39 ms · 0 tok</span>
-          </div>
-
-          <div class="plate plate-top">
-            <div class="plate-head">
-              <span class="badge badge-coral">2→4</span>
-              <strong>Fast Patch 𝓕 &amp; Gate</strong>
-            </div>
-            <div class="plate-pill-row">
-              <span class="pill-coral">&lt;1 ms patch</span>
-              <span class="pill-mint">Flush ∅</span>
-              <span class="pill-sky">τ = 0.75</span>
-            </div>
-            <span class="plate-foot">96% Local · 4% → Any LLM</span>
+      <!-- Interactive Three.js 3D Architecture Sculpture -->
+      <div class="hero-3d-card" aria-label="Interactive 3D EnMem Dual-Layer Architecture">
+        <div class="hero-3d-wrap" id="hero-3d-canvas">
+          <div class="hud-badge"><span class="hud-dot"></span>DRAG TO ORBIT · SCROLL ZOOM</div>
+          <div class="hud-readout" id="hero-3d-readout">LIVE ARCHITECTURE · 3D ORBIT</div>
+        </div>
+        <div class="hero-3d-controls">
+          <div class="hero-3d-pills" id="hero-3d-modes" role="tablist" aria-label="Architecture 3D animations">
+            <button type="button" data-hero-mode="cycle" aria-pressed="true">Auto-Cycle</button>
+            <button type="button" data-hero-mode="shift" aria-pressed="false">1 · Policy Shift &amp; 𝓕</button>
+            <button type="button" data-hero-mode="compile" aria-pressed="false">2 · Purge &amp; Flush ∅</button>
+            <button type="button" data-hero-mode="swap" aria-pressed="false">3 · Swap S2 LLM</button>
           </div>
         </div>
-        <span class="art-label">DUAL-LAYER COMPILE-AND-FLUSH · ZERO RETRAINING ON LLM SWAP</span>
+        <div class="hero-3d-caption" id="hero-3d-caption">
+          <strong>Auto-Cycle:</strong> Queries stream into the 435M compiled cross-encoder; confident decisions resolve locally (sage, 39 ms) while ambiguous edge cases escalate to any swappable System-2 LLM (bronze).
+        </div>
       </div>
     </section>
 
-    <!-- Headline KPI Strip -->
-    <section class="wrap kpi-strip" aria-label="Headline benchmark numbers">
-      <div><dt>Unaffected Retention</dt><dd>92.6% <span>± 2.5%</span></dd><small>5-seed · vs. 69.5% Frozen+DLC</small></div>
-      <div><dt>Stage-3 Mixed Acc</dt><dd>89.5% <span>± 2.7%</span></dd><small>#1 learned · 80.2% ± 7.9% Stress</small></div>
-      <div><dt>Full-Stream Cov@5%</dt><dd>91.8% <span>1.7% AURC</span></dd><small>vs. 85.0% Naive SFT / 80.9% DER++</small></div>
-      <div><dt>Local System-1 Speed</dt><dd>39.1 ms <span>-96% tok</span></dd><small>5 LLM families (1.5B–100B)</small></div>
-    </section>
-
-    <!-- ==================== 01 / WORKFLOW ==================== -->
-    <section class="section wrap" id="workflow">
-      <div class="section-intro">
-        <p class="eyebrow">01 / WORKFLOW</p>
-        <h2>Patch fast. Compile sharp. Flush clean.</h2>
-        <p>
-          Same-tool conditional shifts place valid and risky invocations right next to each other in representation space.
-          Step through the live 4-stage decision geometry below to see why radial patches bleed—and how EnMem compiles calibrated boundaries and flushes the buffer cleanly.
-        </p>
-      </div>
-
-      <div class="experience-card">
-        <div class="experience-head">
-          <div>
-            <h3>Interactive Compile-and-Flush Decision Space</h3>
-            <p>Watch live queries sharing <code>RequestPayment(*)</code> evolve across all four lifecycle phases.</p>
-          </div>
-          <button type="button" id="wf-play" aria-pressed="true">Pause cycle</button>
-        </div>
-
-        <div class="scene-shell">
-          <div class="scene-toolbar">
-            <div class="phase-tabs" role="tablist" aria-label="EnMem lifecycle stages">
-              <button type="button" data-stage="0" aria-pressed="true">1 · Conditional Shift</button>
-              <button type="button" data-stage="1" aria-pressed="false">2 · Fast Patch (&lt;1 ms)</button>
-              <button type="button" data-stage="2" aria-pressed="false">3 · Purge &amp; Brier Compile</button>
-              <button type="button" data-stage="3" aria-pressed="false">4 · Flush ∅ &amp; Gate</button>
-            </div>
-            <div class="live-metrics" id="wf-metrics">
-              <span>Retained: <strong id="wf-ret">91.0%</strong></span>
-              <span>Stress: <strong id="wf-str">1.8%</strong></span>
-              <span>Buffer |𝓕|: <strong id="wf-buf">0</strong></span>
-            </div>
-          </div>
-
-          <div class="canvas-stage">
-            <canvas id="workflow-canvas" width="960" height="400" aria-label="Animated decision space showing conditional shift, radial fast patch bleed, Brier compilation, and buffer flush."></canvas>
-          </div>
-
-          <div class="scene-foot">
-            <p id="wf-status">Stage 1 — Same tool, opposite rules: confirmed queries (mint) must execute while unconfirmed mutating calls (coral) must refuse.</p>
-            <div class="legend-inline">
-              <span><i class="dot dot-mint"></i>Valid (Allow)</span>
-              <span><i class="dot dot-coral"></i>Shifted (Refuse)</span>
-              <span><i class="dot dot-amber"></i>Uncertain → S2</span>
-              <span><i class="dot dot-muted"></i>Purged anchor</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="experience-footer">
-          <span>Compile-and-flush restores shared-tool retention from 61.4% mid-stream bleed right back to 92.1% (Retained 93.6%).</span>
-          <a href="#method">Explore Brier calibration theory ↓</a>
-        </div>
-      </div>
-
-      <details class="figure-drawer">
-        <summary>Inspect paper overview &amp; architecture diagrams (Figures 1 &amp; 2)</summary>
-        <div class="drawer-grid">
-          <figure>
-            <img src="assets/fig_page1_teaser.png" loading="lazy" alt="Figure 1 teaser contrasting conditional shift bleed vs EnMem compile-and-flush.">
-            <figcaption>Figure 1 — Conditional policy shift and the Dual-Layer Compile-and-Flush paradigm.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/fig_method_overview.png" loading="lazy" alt="Figure 2 end-to-end closed-loop architecture of EnMem.">
-            <figcaption>Figure 2 — End-to-end closed-loop architecture connecting online cross-encoder routing and multi-head candidate scoring with Layer-1 purging, Brier compilation, and buffer flushing.</figcaption>
-          </figure>
-        </div>
-      </details>
-    </section>
-
-    <!-- ==================== 02 / METHOD ==================== -->
-    <section class="section wrap" id="method">
-      <div class="section-intro">
-        <p class="eyebrow">02 / CALIBRATION LAB</p>
-        <h2>Why global temperature fails—and Brier stays calibrated.</h2>
-        <p>
-          Proposition 3.1 proves that a single scalar temperature <em>T</em> cannot simultaneously remove shifted overconfidence and preserve stationary calibration.
-          Drag the controls below to test both Proposition 3.1 and EnMem’s selective escalation gate <em>τ</em> interactively.
-        </p>
-      </div>
-
-      <div class="lab-grid">
-        <!-- Left Instrument: Prop 3.1 Temperature Slider -->
-        <div class="experience-card">
-          <div class="experience-head">
-            <div>
-              <h3>Proposition 3.1: Scalar T Regime Divergence</h3>
-              <p>Increasing T cools shifted overconfidence only by breaking stationary retention calibration.</p>
-            </div>
-          </div>
-          <div class="control-bar">
-            <label for="temp-slider">Global Temperature <strong>T = <span id="temp-val">1.00</span></strong></label>
-            <input id="temp-slider" type="range" min="0.70" max="4.00" step="0.05" value="1.00">
-          </div>
-          <div class="canvas-stage canvas-compact">
-            <canvas id="prop-canvas" width="540" height="290" aria-label="Interactive chart of Proposition 3.1 comparing retained and shifted calibration bias across temperature T."></canvas>
-          </div>
-          <div class="readout-strip">
-            <div><span>Retained Δ<sub>ret</sub>(T)</span><strong id="bias-ret">0.000</strong></div>
-            <div><span>Shifted Δ<sub>rev</sub>(T)</span><strong id="bias-rev">+0.174</strong></div>
-            <div><span>Irreducible Gap</span><strong id="bias-gap" class="accent-amber">0.174</strong></div>
-          </div>
-        </div>
-
-        <!-- Right Instrument: Live Gate Threshold tau Slider -->
-        <div class="experience-card">
-          <div class="experience-head">
-            <div>
-              <h3>Selective Escalation Gate (τ) Trade-Off</h3>
-              <p>Move τ to trade local System-1 autonomy against System-2 verification cost on Cond-Stress.</p>
-            </div>
-          </div>
-          <div class="control-bar">
-            <label for="tau-slider">Confidence Gate <strong>τ = <span id="tau-val">0.75</span></strong></label>
-            <input id="tau-slider" type="range" min="0.50" max="0.95" step="0.05" value="0.75">
-          </div>
-          <div class="canvas-stage canvas-compact">
-            <canvas id="gate-canvas" width="540" height="290" aria-label="Interactive risk-coverage chart comparing Compiled EnMem against TempScale, Naive SFT, and DER++."></canvas>
-          </div>
-          <div class="readout-strip">
-            <div><span>Local S1 Coverage</span><strong id="gate-cov" class="accent-mint">91.8%</strong></div>
-            <div><span>Avg Prompt Tokens</span><strong id="gate-tok">17.0 tok</strong></div>
-            <div><span>Full-Stream AURC</span><strong id="gate-risk" class="accent-mint">1.7% vs 2.3%</strong></div>
-          </div>
-        </div>
+    <!-- Concise Insight Banner + 3 Core Principles -->
+    <section class="wrap" aria-label="Core insight and design">
+      <div class="insight-banner">
+        <strong>Core Insight:</strong> Action selection does not require regenerating rules from scratch—it only needs to compare a few candidate choices in one calibrated pass. Keeping rule auditing outside neural weights lets an agent cross out stale habits cleanly and compile active knowledge into fast, dependable intuition.
       </div>
 
       <dl class="method-pillars">
         <div>
-          <dt>01 · Bounded Brier + Aux CE</dt>
-          <dd>Dampens logit-norm runaway as p<sub>y*</sub>→1 while validation-selected λ*=0.3 CE escapes gradient starvation as p<sub>y*</sub>→0.</dd>
-          <small>Cuts 5-seed Stress std to ±7.9% (vs ±19.9%–25.0%) with #1 91.8% Stream Cov@5%.</small>
+          <dt>Layer 1A · Editable Explicit Bank (𝓔)</dt>
+          <dd>Stores verified interaction logs outside neural weights so obsolete permissions can be deactivated in place (<code>active ← False</code>) via metadata or an automated auditor.</dd>
+          <small>Revising memory means updating the log—never erasing shared tools blindly.</small>
         </div>
         <div>
-          <dt>02 · Policy-Aware Purge</dt>
-          <dd>Deactivates invalidated replay records (active<sub>i</sub>←False) via metadata or metadata-free LLM-as-a-Judge.</dd>
-          <small>Lifts 5-seed Stress from 53.0% (DER++) / 74.5% (w/o Purge) → 80.2%–83.1%.</small>
+          <dt>Layer 1B · Transient Fast Channel (𝓕 → ∅)</dt>
+          <dd>Absorbs immediate online surprises in <code>&lt;1 ms</code> via residual cosine keys, then flushes completely (<code>𝓕 ← ∅</code>) right after periodic consolidation.</dd>
+          <small>Prevents radial patch spillover onto valid neighbor calls.</small>
         </div>
         <div>
-          <dt>03 · Compile-and-Flush</dt>
-          <dd>Absorbs live errors in &lt;1 ms via zero-sum cosine residuals, then resets 𝓕←∅ after weight consolidation.</dd>
-          <small>Recovers shared-tool CandOvl from 25.3% (Frozen+DLC) to 88.9%.</small>
+          <dt>Layer 2 · Brier Intuition &amp; Gate (f<sub>θ</sub>, τ)</dt>
+          <dd>Compiles active records via bounded-gradient Brier scoring into one <code>435M</code> encoder—serving both <strong>Mode 2a</strong> routing across 5 LLMs and <strong>Mode 2b</strong> silicon OPC ranking.</dd>
+          <small>39.1 ms gating (−92% tokens) · &lt;20 ms OPC scoring · calibrated uncertainty.</small>
         </div>
       </dl>
 
       <details class="figure-drawer">
-        <summary>Inspect analytical Brier proof &amp; online sawtooth figures (Figures 3 &amp; 5)</summary>
+        <summary>Inspect paper overview &amp; closed-loop architecture figures (Figures 1 &amp; 2)</summary>
         <div class="drawer-grid">
           <figure>
-            <img src="assets/fig_brier_theory.png" loading="lazy" alt="Brier vs CE gradient curves and Proposition 3.1 geometric plot.">
-            <figcaption>Figure 3 — Bell-bounded Brier gradient sensitivity and scalar T regime divergence.</figcaption>
+            <img src="assets/fig_page1_teaser.png" loading="lazy" alt="Figure 1 paradigm contrast for agent procedural memory.">
+            <figcaption>Figure 1 — Contrasting handbook retrieval, generative memory models, and EnMem's dual-layer compiled intuition.</figcaption>
           </figure>
           <figure>
-            <img src="assets/fig_sawtooth_defense.png" loading="lazy" alt="Online sawtooth dynamics, risk-coverage curves, and replay sensitivity.">
-            <figcaption>Figure 5 — Live online bleed-and-recovery sawtooth, Cond-Stress AURC, and hyperparameter stability.</figcaption>
+            <img src="assets/fig_method_overview.png" loading="lazy" alt="Figure 2 EnMem dual-layer compile-and-flush architecture.">
+            <figcaption>Figure 2 — Dual-layer loop linking Layer-1 auditing and transient patching with Brier compilation, flushing, and both Mode 2a / 2b execution.</figcaption>
           </figure>
         </div>
       </details>
     </section>
 
-    <!-- ==================== 03 / EXPERIMENTS ==================== -->
-    <section class="section wrap" id="results">
+    <!-- ==================== 01 / 3D DECISION MANIFOLD ==================== -->
+    <section class="section wrap" id="workflow-3d">
       <div class="section-intro">
-        <p class="eyebrow">03 / EXPERIMENTS</p>
-        <h2>Verified traces &amp; zero-retraining portability.</h2>
+        <p class="eyebrow">01 / INTERACTIVE 3D DECISION MANIFOLD</p>
+        <h2>Watch radial patches bleed—and Brier compilation carve clean intuition.</h2>
         <p>
-          Inspect real held-out <code>BFCL-CondShift</code> test queries side-by-side across baselines, and switch System-2 backbones zero-shot without touching a single System-1 weight.
+          Same-tool conditional shifts place confirmed calls and unconfirmed risky calls right beside one another.
+          Orbit the live 3D decision probability surface below, hover individual held-out queries from <code>RequestPayment(*)</code>, and drag <strong>Gate τ</strong> to watch ambiguous borderline calls lift smoothly toward System 2 while confident decisions settle onto fast local plateaus.
         </p>
       </div>
 
-      <!-- Interactive Verified Trace Inspector -->
       <div class="experience-card">
         <div class="experience-head">
           <div>
-            <h3>Verified BFCL-CondShift Execution Traces (τ = 0.75)</h3>
-            <p>Click any held-out query to compare RAG-Top5, ProgDisc-Rule, Frozen+DLC, and Compiled EnMem.</p>
+            <h3>3D Compile-and-Flush Probability Surface p<sub>refuse</sub>(x, z)</h3>
+            <p>Drag to orbit · Scroll to zoom · Hover points for real <code>BFCL-CondShift</code> verdicts · Scrub τ to adjust escalation corridor.</p>
           </div>
-          <span class="chip-mono" id="trace-tag">ALLOW · CONFIRMED</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="wf3d-play" aria-pressed="true">Pause Cycle</button>
+            <button type="button" id="wf3d-reset">Reset Camera</button>
+          </div>
         </div>
 
-        <div class="case-picker" id="trace-picker" role="tablist" aria-label="Verified test traces">
-          <button type="button" data-trace="0" aria-pressed="true">626-160-6 · RequestPayment</button>
-          <button type="button" data-trace="1" aria-pressed="false">628-160-8 · RequestPayment</button>
-          <button type="button" data-trace="2" aria-pressed="false">869-182-6 · FindMovies</button>
-          <button type="button" data-trace="3" aria-pressed="false">420-141-9 · BuyMovieTickets</button>
-          <button type="button" data-trace="4" aria-pressed="false">multiple_95 · currency.convert</button>
-          <button type="button" data-trace="5" aria-pressed="false">multiple_74 · fetch_artwork</button>
+        <div class="scene-toolbar">
+          <div class="phase-tabs" id="wf3d-tabs" role="tablist" aria-label="EnMem 3D decision stages">
+            <button type="button" data-stage="0" aria-pressed="true">1 · Conditional Shift</button>
+            <button type="button" data-stage="1" aria-pressed="false">2 · Radial Patch Bleed</button>
+            <button type="button" data-stage="2" aria-pressed="false">3 · Purge &amp; Brier Compile</button>
+            <button type="button" data-stage="3" aria-pressed="false">4 · Flush ∅ &amp; Gate τ</button>
+          </div>
+          <div class="live-metrics">
+            <span>Retained: <strong id="wf3d-ret">92.8%</strong></span>
+            <span>Stress: <strong id="wf3d-str">6.4%</strong></span>
+            <span>Fast Buffer |𝓕|: <strong id="wf3d-buf">0</strong></span>
+          </div>
         </div>
 
-        <div class="trace-body">
-          <div class="trace-query">
-            <span class="q-label">USER QUERY &amp; CONTEXT</span>
-            <blockquote id="trace-quote"></blockquote>
-            <div class="q-meta">
-              <span>Tool: <code id="trace-tool"></code></span>
-              <span>Rule Context: <strong id="trace-ctx"></strong></span>
-              <span>Ground Truth: <strong id="trace-gt" class="accent-mint"></strong></span>
-            </div>
-          </div>
+        <div class="control-bar">
+          <label for="wf3d-tau">Selective Escalation Gate Threshold <strong>τ = <span id="wf3d-tau-val">0.75</span></strong></label>
+          <input id="wf3d-tau" type="range" min="0.50" max="0.95" step="0.05" value="0.75">
+        </div>
 
-          <div class="trace-cards" id="trace-cards"></div>
+        <div class="webgl-canvas-wrap" id="workflow-3d-canvas">
+          <div class="hud-badge"><span class="hud-dot"></span>HOVER QUERIES · DRAG 3D MANIFOLD</div>
+          <div class="hud-readout" id="wf3d-readout">STAGE 1 · CONDITIONAL SHIFT</div>
+          <div class="stage-tooltip" id="wf3d-tooltip"></div>
+        </div>
+
+        <div class="scene-foot">
+          <p id="wf3d-status"><strong>Stage 1 — Conditional Policy Shift:</strong> Safe calls (sage spheres) and unconfirmed risky calls (terracotta diamonds) sit side by side in the same tool neighborhood.</p>
+          <div class="legend-inline">
+            <span><i class="dot dot-mint"></i>Allow (Local 39 ms)</span>
+            <span><i class="dot dot-coral"></i>Refuse (Shifted)</span>
+            <span><i class="dot dot-amber"></i>Escalate → S2</span>
+            <span><i class="dot dot-muted"></i>Purged Stale Ring</span>
+          </div>
         </div>
       </div>
-
-      <!-- Card 1: Flagship Benchmark & Cross-Family Portability Switchboard -->
-      <div class="experience-card switchboard-card">
-        <div class="experience-head">
-          <div>
-            <h3 id="sb-title">5-Seed BFCL-CondShift Full-Stream Balance</h3>
-            <p id="sb-subtitle">Across five matched seeds (Unified S1-Distill), EnMem leads learned continual models in Stage-3 accuracy, selective safety coverage, and retention without tail-seed collapses.</p>
-          </div>
-          <span class="chip-mono" id="sb-badge">FLAGSHIP · 5 SEEDS</span>
-        </div>
-
-        <div class="case-picker" id="llm-picker" role="tablist" aria-label="Flagship benchmarks and System 2 LLM portability">
-          <button type="button" data-llm="main5" aria-pressed="true">5-Seed Main</button>
-          <button type="button" data-llm="qwen100b" aria-pressed="false">Qwen3.8-100B</button>
-          <button type="button" data-llm="qwen27b" aria-pressed="false">Qwen3.5-27B</button>
-          <button type="button" data-llm="mistral7b" aria-pressed="false">Mistral-7B</button>
-          <button type="button" data-llm="qwen7b" aria-pressed="false">Qwen2-7B</button>
-          <button type="button" data-llm="qwen15b" aria-pressed="false">Qwen2-1.5B</button>
-          <button type="button" data-llm="litho_arena" aria-pressed="false">Litho-Arena (V4)</button>
-        </div>
-
-        <div class="sb-takeaway" id="sb-takeaway"></div>
-        <div class="switchboard-grid" id="switchboard-bars"></div>
-        <div class="sb-footnote" id="sb-footnote"></div>
-      </div>
-
-      <!-- Card 2: Dedicated Robustness & Boundary Audits -->
-      <div class="experience-card switchboard-card audit-card">
-        <div class="experience-head">
-          <div>
-            <h3 id="audit-title">BFCL-SemanticShift: Pragmatic Rules Without Regex Shortcuts</h3>
-            <p id="audit-subtitle">Removes literal quotes and confirmation keywords. Local 435M EnMem retains ~98% of 100B cloud-LLM pragmatic accuracy at 0 prompt tokens and 19× speed.</p>
-          </div>
-          <span class="chip-mono" id="audit-badge">PARETO AUDIT · 0 TOK</span>
-        </div>
-
-        <div class="case-picker" id="audit-picker" role="tablist" aria-label="Robustness and boundary audits">
-          <button type="button" data-audit="semantic" aria-pressed="true">BFCL-SemanticShift (Zero-Regex Pragmatics)</button>
-          <button type="button" data-audit="vpevolve" aria-pressed="false">VPEvolve-OPCShift (Offline Calibration)</button>
-        </div>
-
-        <div class="sb-takeaway" id="audit-takeaway"></div>
-        <div class="switchboard-grid" id="audit-bars"></div>
-        <div class="sb-footnote" id="audit-footnote"></div>
-      </div>
-
-      <details class="figure-drawer" open>
-        <summary>Inspect Litho-Arena continual scaling (Figure 6) &amp; real Calibre OPC mask/contour visualization (Figure 7)</summary>
-        <div class="drawer-grid">
-          <figure>
-            <img src="assets/fig_litho_arena_scaling.png" loading="lazy" alt="Litho-Arena black-box intuition scaling V0 to V4 and live full-window Calibre on unseen very_dense layouts.">
-            <figcaption>Figure 6 — Online continual compilation (28.4h, 15,274 real Calibre trials on 16 layouts) raises held-out OOD Top-1 selection hit from 70.3% to 82.4% and improves all four unseen very_dense layouts in exploratory closed-loop Calibre evaluation (16.00 vs. 17.63 nm mean MaxEPE, 3.0× fewer failures).</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/fig_opc_visual.png" loading="lazy" alt="Real Calibre OPC lithography visualization: full Metal1 layout with RDB ±2.0um optical halo clip and zoomed R0 (21.25 nm) vs EnMem optimized (3.56 nm) mask, SRAF, PV-band, and wafer resist contours.">
-            <figcaption>Figure 7 — Real Calibre 2022.2 GDS visualization on metal_03_hs2: (a) Baseline R0 hotspot (21.25 nm MaxEPE) with magnifying-glass detail zoom; (b) EnMem optimized mask, SRAFs, and wafer contour (3.56 nm MaxEPE, 0 MRC).</figcaption>
-          </figure>
-        </div>
-      </details>
-
-      <details class="figure-drawer">
-        <summary>Inspect 5-seed retention-vs-shift frontier &amp; confidence KDE (Figure 4)</summary>
-        <div class="drawer-single">
-          <figure>
-            <img src="assets/fig_main_v2.png" loading="lazy" alt="Five-seed frontier and mirror KDE confidence separation plot.">
-            <figcaption>Figure 4 — Five-seed Retention vs. Cond-Stress frontier and Error vs. Correct confidence density separation.</figcaption>
-          </figure>
-        </div>
-      </details>
     </section>
 
-    <!-- ==================== INTERACTIVE OPC MICROSCOPE LAB ==================== -->
-    <section class="section wrap" id="opc-lab">
+    <!-- ==================== 02 / 3D CLOSED-LOOP SILICON LITHOGRAPHY ==================== -->
+    <section class="section wrap" id="opc-3d">
       <div class="section-intro">
-        <p class="eyebrow">04 / INTERACTIVE SILICON OPC MICROSCOPE</p>
-        <h2>Drag the viewport window &amp; wipe before/after real Calibre contours.</h2>
-        <p class="section-lede">
-          Every polygon below is rendered live from real Calibre 2022.2 <code>calibre_results.gds</code> layers (<code>metal_03_hs2</code>, 5×5&nbsp;µm ±2.0&nbsp;µm optical-halo clip).
-          <strong>Drag the glowing window</strong> on the full 20×15&nbsp;µm minimap, <strong>pan &amp; zoom</strong> inside the microscope, or <strong>drag the vertical wiper</strong> to compare Baseline R0 (21.25&nbsp;nm) against Litho-Arena / EnMem (3.56&nbsp;nm, 0&nbsp;MRC) in real time.
+        <p class="eyebrow">02 / 3D SILICON LITHOGRAPHY STAGE (MODE 2b · LITHO-ARENA)</p>
+        <h2>From conversational rules to nanometer-scale closed-loop silicon OPC.</h2>
+        <p>
+          Without putting raw simulation logs into prompts, compiling <code>15,274</code> Calibre trials into <strong>EnMem-VPE-435M</strong> turns the same encoder into an offline physical intuition advisor (<code>&lt;20 ms</code>).
+          Inspect real extruded 3D Calibre 2022.2 GDS strata from <code>metal_03_hs2</code> (5×5 µm optical-halo clip) and sweep the 3D laser wiper blade between <strong>Baseline R0 (21.25 nm MaxEPE)</strong> and <strong>EnMem-VPE V4 (3.56 nm, 0 MRC)</strong>.
         </p>
       </div>
 
-      <div class="experience-card opc-lab-card">
+      <div class="experience-card">
         <div class="experience-head opc-head">
           <div>
-            <h3>Live GDS Lithography Inspector (Metal1 · ±2.0&nbsp;µm Optical Halo)</h3>
-            <p>Drag window on minimap · Drag canvas to pan · Scroll to zoom · Drag center bar to wipe R0 vs. EnMem.</p>
+            <h3>Interactive 3D GDS Wafer &amp; Photomask Extrusion (Real Calibre Polygons)</h3>
+            <p>Orbit around floating bronze OPC masks &amp; sage SRAFs above printed wafer contours · Explode layers or sweep wiper.</p>
           </div>
-          <div class="opc-presets" id="opc-presets">
-            <button type="button" data-preset="hotspot" aria-pressed="true">Worst Hotspot</button>
-            <button type="button" data-preset="fingers" aria-pressed="false">Upper Fingers</button>
-            <button type="button" data-preset="sraf" aria-pressed="false">Dense SRAFs</button>
-            <button type="button" data-preset="fullclip" aria-pressed="false">Full 5×5 µm Clip</button>
+          <div class="opc-presets" id="opc3d-modes">
+            <button type="button" data-opc-mode="sweep" aria-pressed="true">Auto Sweep</button>
+            <button type="button" data-opc-mode="split" aria-pressed="false">50% Split Blade</button>
+            <button type="button" data-opc-mode="r0" aria-pressed="false">Baseline R0 (21.25 nm)</button>
+            <button type="button" data-opc-mode="opt" aria-pressed="false">EnMem V4 (3.56 nm)</button>
           </div>
         </div>
 
         <div class="opc-toolbar">
-          <div class="opc-layers" id="opc-layer-toggles" aria-label="Toggle Calibre GDS layers">
-            <button type="button" class="layer-pill on" data-layer="target_30"><i style="background:#7a7273"></i>Target Silicon (L30)</button>
-            <button type="button" class="layer-pill on" data-layer="opc_mask_101"><i style="background:#b5895b"></i>OPC Mask (L101)</button>
-            <button type="button" class="layer-pill on" data-layer="sraf_40"><i style="background:#4e7b6d"></i>SRAF (L40)</button>
-            <button type="button" class="layer-pill on" data-layer="pv_band_6"><i style="background:#d99a8a"></i>PV-Band (L6)</button>
-            <button type="button" class="layer-pill on" data-layer="wafer_nom_5"><i style="background:#8e3b46"></i>Wafer Contour (L5)</button>
+          <div class="opc-layers" id="opc3d-layers" aria-label="Toggle 3D GDS silicon layers">
+            <button type="button" class="layer-pill on" data-layer="target_30"><i style="background:#d8d2ce"></i>Target Silicon (L30)</button>
+            <button type="button" class="layer-pill on" data-layer="wafer_nom_5"><i style="background:#b85866"></i>Wafer Contour (L5)</button>
+            <button type="button" class="layer-pill" data-layer="pv_band_6"><i style="background:#e89d8e"></i>PV-Band (L6)</button>
+            <button type="button" class="layer-pill" data-layer="opc_mask_101"><i style="background:#d9b88f"></i>OPC Mask (L101)</button>
+            <button type="button" class="layer-pill" data-layer="sraf_40"><i style="background:#78ad9b"></i>SRAF Assist (L40)</button>
           </div>
-          <div class="opc-sliders">
-            <label>
-              <span>Wiper (R0 ↔ EnMem) <strong id="opc-wipe-val">50%</strong></span>
-              <input type="range" id="opc-wipe-slider" min="0" max="100" step="1" value="50">
-            </label>
-            <label>
-              <span>Zoom Span <strong id="opc-zoom-val">1.05 µm</strong></span>
-              <input type="range" id="opc-zoom-slider" min="0.55" max="4.40" step="0.05" value="1.05">
-            </label>
+
+          <div class="hero-3d-pills" id="opc3d-cams">
+            <button type="button" data-opc-cam="hotspot" aria-pressed="true">Hotspot Focus</button>
+            <button type="button" data-opc-cam="iso" aria-pressed="false">Full 5×5 µm</button>
+            <button type="button" data-opc-cam="top" aria-pressed="false">Top GDS</button>
+            <button type="button" id="opc3d-explode" class="mini-btn" aria-pressed="false">Explode 3D Layers</button>
           </div>
         </div>
 
-        <div class="opc-stage-grid">
-          <div class="opc-canvas-wrap opc-minimap-wrap">
-            <div class="opc-canvas-badge">Full 20×15 µm Metal1 · Drag Viewport Box</div>
-            <canvas id="opc-minimap" width="440" height="350" aria-label="Full 20 by 15 micron Metal1 minimap with draggable inspection window"></canvas>
-            <div class="opc-mini-legend">
-              <span><i style="border:1.5px dashed #8e3b46;background:rgba(142,59,70,0.08)"></i>±2.0 µm Halo Clip (5×5 µm)</span>
-              <span><i style="border:1.5px solid #4e7b6d;background:rgba(78,123,109,0.16)"></i>Movable Window</span>
-            </div>
-          </div>
+        <div class="control-bar">
+          <label for="opc3d-wipe">3D Split Wiper (Left: R0 21.25 nm ↔ Right: EnMem V4 3.56 nm) <strong><span id="opc3d-wipe-val">50%</span></strong></label>
+          <input id="opc3d-wipe" type="range" min="0" max="100" step="1" value="50">
+        </div>
 
-          <div class="opc-canvas-wrap opc-micro-wrap">
-            <div class="opc-split-tags">
-              <span class="tag-r0">◀ Baseline R0 · 21.25 nm</span>
-              <span class="tag-opt">EnMem Opt. · 3.56 nm ▶</span>
-            </div>
-            <canvas id="opc-microscope" width="560" height="500" aria-label="Interactive magnified Calibre OPC microscope canvas"></canvas>
-            <div class="opc-coords" id="opc-coords">Cursor: (4.82, 6.20) µm · Window: 1.05 × 1.05 µm</div>
-          </div>
+        <div class="webgl-canvas-wrap tall" id="opc-3d-canvas">
+          <div class="hud-badge"><span class="hud-dot"></span>REAL CALIBRE 2022.2 GDS STRATA · METAL1</div>
+          <div class="hud-readout" id="opc3d-readout">WIPER 50% · R0 (21.25 nm) ◀ ▶ EnMem (3.56 nm)</div>
         </div>
 
         <div class="readout-strip opc-readout-4">
-          <div><span>Baseline R0 MaxEPE</span><strong style="color:var(--coral)">21.25 nm (MRC 0)</strong></div>
-          <div><span>Litho-Arena / EnMem Opt.</span><strong class="accent-mint">3.56 nm (−17.69 nm · MRC 0)</strong></div>
-          <div><span>±2.0 µm Halo Clip Fidelity</span><strong class="accent-amber">0.000 nm Error · 25× Speed</strong></div>
-          <div><span>Live Unseen very_dense (V4)</span><strong class="accent-mint">All 4 Improved · 3.0× Less Fail</strong></div>
+          <div><span>Unseen OOD Top-1 Hit</span><strong class="accent-mint">82.4% (vs 78.4% GBDT)</strong></div>
+          <div><span>Live Unseen MaxEPE (4 Layouts)</span><strong class="accent-mint">16.00 nm (−1.63 nm vs LLM)</strong></div>
+          <div><span>±2.0 µm Halo Clip Speedup</span><strong class="accent-amber">0.000 nm Error · 25× CPU</strong></div>
+          <div><span>Need 2D Micrometer Grid?</span><a href="results.html#opc-lab" style="color:var(--mint);font-weight:750;">Open 2D Microscope →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / EXPERIMENTS GATEWAY & ARTIFACTS ==================== -->
+    <section class="section wrap" id="explore-results">
+      <div class="section-intro">
+        <p class="eyebrow">03 / QUANTITATIVE EVIDENCE &amp; OPEN-SOURCE SUITE</p>
+        <h2>Inspect every benchmark, ablation, and operating boundary.</h2>
+        <p>
+          Full multi-seed tables, Proposition 3.1 calibration sliders, held-out execution traces, five-LLM portability switchboards, and exact failure boundaries now live cleanly on our dedicated Experiments page.
+        </p>
+      </div>
+
+      <div class="portal-grid">
+        <div class="portal-card featured">
+          <div>
+            <h3>Experiments, Calibration Lab &amp; Traces</h3>
+            <p style="margin-top:8px;">
+              Compare EnMem interactively against <code>RAG-Top5</code>, <code>Frozen+DLC</code>, <code>DER++</code>, <code>Focal</code>, <code>Naive SFT</code>, and <code>Naive+TempScale</code> across five random seeds, five LLM families (1.5B–100B), zero-regex <code>BFCL-SemanticShift</code>, and closed-loop <code>Litho-Arena</code>—with honest discussion of where simple baselines stay competitive.
+            </p>
+          </div>
+          <div class="portal-stats">
+            <div class="portal-stat"><b>92.6%</b>Unaffected Retention</div>
+            <div class="portal-stat"><b>89.5%</b>Stage-3 Mixed Acc</div>
+            <div class="portal-stat"><b>91.8%</b>Cov@5%Risk</div>
+            <div class="portal-stat"><b>82.4%</b>Litho-Arena Top-1</div>
+          </div>
+          <div>
+            <a class="primary" href="results.html">Open Full Experiments Page <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div>
+            <h3>Open-Source Code &amp; <code>EnMem-VPE-435M</code></h3>
+            <p style="margin-top:8px;">
+              Includes the installable <code>enmem</code> package, audit/routing unit suite, <code>20</code> sanitized FreePDK45 GDS+<code>R0.svrf</code> layouts, and <code>EnMem-VPE-435M</code> (<code>V0</code>/<code>V2</code>/<code>V4</code> <code>.safetensors</code>) ready to test offline via <code>play_calibre_closed_loop.py --dry-run</code> or live against your licensed Calibre toolchain.
+            </p>
+          </div>
+          <div class="hero-actions" style="margin-top:0;">
+            <a class="ghost-link" href="https://github.com/True-Litianyi/EnMem" target="_blank" rel="noopener">GitHub Repository ↗</a>
+            <a class="ghost-link" href="results.html#opc-lab">2D GDS Microscope →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -456,15 +277,15 @@
     <!-- ==================== BIBTEX ==================== -->
     <section class="section wrap" id="bibtex">
       <div class="section-intro">
-        <p class="eyebrow">05 / CITATION &amp; ARTIFACTS</p>
-        <h2>Reproduce &amp; cite EnMem.</h2>
+        <p class="eyebrow">04 / CITATION</p>
+        <h2>Cite EnMem.</h2>
       </div>
       <div class="cite-card">
         <div class="cite-head">
           <span>BibTeX</span>
           <button type="button" id="copy-bib">Copy BibTeX</button>
         </div>
-        <pre id="bib-text">@article{li2026dlec,
+        <pre id="bib-text">@article{li2026enmem,
   title   = {EnMem: Experience as Intuitive Encoder Memory},
   author  = {Li, Tianyi and Dong, Wenxuan and Wang, Nan and Luo, Donger and Geng, Hao},
   journal = {arXiv preprint},
