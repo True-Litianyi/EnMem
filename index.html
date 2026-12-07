@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="EnMem: Dual-Layer Experience Compilation for Decoupled and Calibrated Agent Control under Conditional Policy Shifts.">
   <title>EnMem — Experience as Intuitive Encoder Memory</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <header class="mast wrap">
@@ -32,7 +32,7 @@
         <p class="hero-subtitle">EnMem: Experience as Intuitive Encoder Memory:<br>Dual-Layer Experience Compilation</p>
         <p class="lede">
           Operational rules for tool-routing agents rarely retire tools globally; they shift <em>conditionally</em> inside the same tool neighborhood.
-          EnMem separates sub-millisecond fast patching from periodic Brier-calibrated compilation and flushing—resolving 96% of calls locally in 39&nbsp;ms with zero prompt tokens, and scaling online in live semiconductor lithography to sweep an unmodified 100B Actor 4–0 on unseen layouts.
+          EnMem separates an auditable Explicit Experience Layer from periodic Brier-calibrated compilation into a lightweight cross-encoder—resolving routine calls locally in 39&nbsp;ms with zero prompt tokens, and transferring to closed-loop candidate scoring in semiconductor lithography where all four unseen <code>very_dense</code> layouts improve in exploratory full-window Calibre simulation.
         </p>
         <p class="authors">
           <span>Tianyi Li<sup>1,2</sup></span>
@@ -168,8 +168,8 @@
             <figcaption>Figure 1 — Conditional policy shift and the Dual-Layer Compile-and-Flush paradigm.</figcaption>
           </figure>
           <figure>
-            <img src="assets/fig_arch.png" loading="lazy" alt="Figure 2 detailed four-stage architecture blueprint of EnMem.">
-            <figcaption>Figure 2 — Complete four-stage closed-loop architecture with Explicit Bank, Semantic Kernel, Compiled S1, and Selective Gate.</figcaption>
+            <img src="assets/fig_method_overview.png" loading="lazy" alt="Figure 2 end-to-end closed-loop architecture of EnMem.">
+            <figcaption>Figure 2 — End-to-end closed-loop architecture connecting online cross-encoder routing and multi-head candidate scoring with Layer-1 purging, Brier compilation, and buffer flushing.</figcaption>
           </figure>
         </div>
       </details>
@@ -333,15 +333,15 @@
       </div>
 
       <details class="figure-drawer" open>
-        <summary>Inspect Litho-Arena continual black-box scaling (Figure 5) &amp; real Calibre OPC mask/contour visualization (Figure 6)</summary>
-        <div class="drawer-single">
+        <summary>Inspect Litho-Arena continual scaling (Figure 6) &amp; real Calibre OPC mask/contour visualization (Figure 7)</summary>
+        <div class="drawer-grid">
           <figure>
-            <img src="assets/fig_litho_arena_scaling.png" loading="lazy" alt="Litho-Arena black-box intuition scaling V0 to V4 and live full-window Calibre all four held-out layouts improved on unseen very_dense layouts.">
-            <figcaption>Figure 5 — Online continual compilation (28.4h, 15,274 real Calibre trials on 16 layouts) scales black-box Top-1 selection hit from 70.3% to 82.4% on locked unseen very_dense layouts and sweeps an unmodified 100B Actor 4–0 (16.00 vs. 17.63 nm mean MaxEPE, 3.0× fewer Calibre failures) with zero plaintext experience cards.</figcaption>
+            <img src="assets/fig_litho_arena_scaling.png" loading="lazy" alt="Litho-Arena black-box intuition scaling V0 to V4 and live full-window Calibre on unseen very_dense layouts.">
+            <figcaption>Figure 6 — Online continual compilation (28.4h, 15,274 real Calibre trials on 16 layouts) raises held-out OOD Top-1 selection hit from 70.3% to 82.4% and improves all four unseen very_dense layouts in exploratory closed-loop Calibre evaluation (16.00 vs. 17.63 nm mean MaxEPE, 3.0× fewer failures).</figcaption>
           </figure>
-          <figure style="margin-top: 1.5rem;">
-            <img src="assets/fig_opc_visual.png" loading="lazy" alt="Real Calibre OPC lithography visualization: full Metal1 layout with RDB ±2.0um optical halo clip and zoomed R0 (21.25 nm) vs Litho-Arena/EnMem optimized (3.56 nm) mask, SRAF, PV-band, and wafer resist contours.">
-            <figcaption>Figure 6 — Real Calibre 2022.2 GDS visualization (extracted via KLayout): (a) full 20×15 µm Metal1 layout with 1×1 µm RDB hotspot core and ±2.0 µm optical halo (0.000 nm fidelity, 25× parallel throughput); (b) baseline R0 hotspot (21.25 nm MaxEPE); (c) Litho-Arena / EnMem optimized OPC mask, SRAFs, and wafer contour snapped onto target silicon (3.56 nm MaxEPE, −17.7 nm, 0 MRC).</figcaption>
+          <figure>
+            <img src="assets/fig_opc_visual.png" loading="lazy" alt="Real Calibre OPC lithography visualization: full Metal1 layout with RDB ±2.0um optical halo clip and zoomed R0 (21.25 nm) vs EnMem optimized (3.56 nm) mask, SRAF, PV-band, and wafer resist contours.">
+            <figcaption>Figure 7 — Real Calibre 2022.2 GDS visualization (KLayout): (a) full 20×15 µm Metal1 layout with ±2.0 µm optical halo (0.000 nm delta, 25× throughput); (b) baseline R0 hotspot (21.25 nm MaxEPE); (c) EnMem optimized mask, SRAFs, and wafer contour (3.56 nm MaxEPE, 0 MRC).</figcaption>
           </figure>
         </div>
       </details>
@@ -350,8 +350,8 @@
         <summary>Inspect 5-seed retention-vs-shift frontier &amp; confidence KDE (Figure 4)</summary>
         <div class="drawer-single">
           <figure>
-            <img src="assets/fig_main_v2.png" loading="lazy" alt="Three-seed frontier and mirror KDE confidence separation plot.">
-            <figcaption>Figure 4 — Three-seed Retention vs. Cond-Stress frontier and Error vs. Correct confidence density separation.</figcaption>
+            <img src="assets/fig_main_v2.png" loading="lazy" alt="Five-seed frontier and mirror KDE confidence separation plot.">
+            <figcaption>Figure 4 — Five-seed Retention vs. Cond-Stress frontier and Error vs. Correct confidence density separation.</figcaption>
           </figure>
         </div>
       </details>
@@ -368,8 +368,8 @@
         </p>
       </div>
 
-      <div class="lab-card opc-lab-card">
-        <div class="card-head opc-head">
+      <div class="experience-card opc-lab-card">
+        <div class="experience-head opc-head">
           <div>
             <h3>Live GDS Lithography Inspector (Metal1 · ±2.0&nbsp;µm Optical Halo)</h3>
             <p>Drag window on minimap · Drag canvas to pan · Scroll to zoom · Drag center bar to wipe R0 vs. EnMem.</p>
@@ -384,11 +384,11 @@
 
         <div class="opc-toolbar">
           <div class="opc-layers" id="opc-layer-toggles" aria-label="Toggle Calibre GDS layers">
-            <button type="button" class="layer-pill on" data-layer="target_30"><i style="background:#94a3b8"></i>Target Silicon (L30)</button>
-            <button type="button" class="layer-pill on" data-layer="opc_mask_101"><i style="background:#f59e0b"></i>OPC Mask (L101)</button>
-            <button type="button" class="layer-pill on" data-layer="sraf_40"><i style="background:#10b981"></i>SRAF (L40)</button>
-            <button type="button" class="layer-pill on" data-layer="pv_band_6"><i style="background:#fb7185"></i>PV-Band (L6)</button>
-            <button type="button" class="layer-pill on" data-layer="wafer_nom_5"><i style="background:#38bdf8"></i>Wafer Contour (L5)</button>
+            <button type="button" class="layer-pill on" data-layer="target_30"><i style="background:#7a7273"></i>Target Silicon (L30)</button>
+            <button type="button" class="layer-pill on" data-layer="opc_mask_101"><i style="background:#b5895b"></i>OPC Mask (L101)</button>
+            <button type="button" class="layer-pill on" data-layer="sraf_40"><i style="background:#4e7b6d"></i>SRAF (L40)</button>
+            <button type="button" class="layer-pill on" data-layer="pv_band_6"><i style="background:#d99a8a"></i>PV-Band (L6)</button>
+            <button type="button" class="layer-pill on" data-layer="wafer_nom_5"><i style="background:#8e3b46"></i>Wafer Contour (L5)</button>
           </div>
           <div class="opc-sliders">
             <label>
@@ -397,7 +397,7 @@
             </label>
             <label>
               <span>Zoom Span <strong id="opc-zoom-val">1.05 µm</strong></span>
-              <input type="range" id="opc-zoom-slider" min="0.55" max="4.80" step="0.05" value="1.05">
+              <input type="range" id="opc-zoom-slider" min="0.55" max="4.40" step="0.05" value="1.05">
             </label>
           </div>
         </div>
@@ -405,19 +405,19 @@
         <div class="opc-stage-grid">
           <div class="opc-canvas-wrap opc-minimap-wrap">
             <div class="opc-canvas-badge">Full 20×15 µm Metal1 · Drag Viewport Box</div>
-            <canvas id="opc-minimap" width="440" height="360" aria-label="Full 20 by 15 micron Metal1 minimap with draggable inspection window"></canvas>
+            <canvas id="opc-minimap" width="440" height="350" aria-label="Full 20 by 15 micron Metal1 minimap with draggable inspection window"></canvas>
             <div class="opc-mini-legend">
-              <span><i style="border:1.5px dashed #38bdf8"></i>±2.0 µm Halo Clip (5×5 µm)</span>
-              <span><i style="border:1.5px solid #5cd69d;background:rgba(92,214,157,0.18)"></i>Movable Window</span>
+              <span><i style="border:1.5px dashed #8e3b46;background:rgba(142,59,70,0.08)"></i>±2.0 µm Halo Clip (5×5 µm)</span>
+              <span><i style="border:1.5px solid #4e7b6d;background:rgba(78,123,109,0.16)"></i>Movable Window</span>
             </div>
           </div>
 
           <div class="opc-canvas-wrap opc-micro-wrap">
             <div class="opc-split-tags">
               <span class="tag-r0">◀ Baseline R0 · 21.25 nm</span>
-              <span class="tag-opt">Litho-Arena / EnMem · 3.56 nm ▶</span>
+              <span class="tag-opt">EnMem Opt. · 3.56 nm ▶</span>
             </div>
-            <canvas id="opc-microscope" width="660" height="460" aria-label="Interactive magnified Calibre OPC microscope canvas"></canvas>
+            <canvas id="opc-microscope" width="560" height="500" aria-label="Interactive magnified Calibre OPC microscope canvas"></canvas>
             <div class="opc-coords" id="opc-coords">Cursor: (4.82, 6.20) µm · Window: 1.05 × 1.05 µm</div>
           </div>
         </div>

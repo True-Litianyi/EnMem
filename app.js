@@ -3,18 +3,19 @@
   "use strict";
 
   const C = {
-    bg: "#0d1517",
-    grid: "rgba(168, 231, 199, 0.08)",
-    mint: "#5cd69d",
-    mintStrong: "#a8e7c7",
-    mintSoft: "rgba(92, 214, 157, 0.16)",
-    coral: "#f08a7e",
-    coralSoft: "rgba(240, 138, 126, 0.22)",
-    amber: "#f3c46b",
-    amberSoft: "rgba(243, 196, 107, 0.26)",
-    sky: "#7cc7eb",
-    ink: "#f1f5ef",
-    muted: "#94a8a1",
+    bg: "#fcfbf9",
+    grid: "rgba(42, 37, 38, 0.08)",
+    mint: "#4e7b6d",          // Soft editorial sage (valid / local act)
+    mintStrong: "#8e3b46",    // Signature deep burgundy (EnMem primary)
+    mintSoft: "rgba(78, 123, 109, 0.14)",
+    coral: "#c15d47",         // Warm terracotta (shifted / error / R0)
+    coralSoft: "rgba(193, 93, 71, 0.16)",
+    amber: "#a67c52",         // Warm sand-ochre (escalate corridor)
+    amberSoft: "rgba(166, 124, 82, 0.22)",
+    sky: "#52697d",           // Muted steel-slate
+    plum: "#7e5a75",          // Dusty plum (DER++)
+    ink: "#2a2526",
+    muted: "#6b6264",
   };
 
   /* =====================================================================
@@ -170,7 +171,7 @@
       }
       wfCtx.lineTo(sx(0.95), sy(0.98));
       wfCtx.closePath();
-      wfCtx.fillStyle = "rgba(92, 214, 157, 0.08)";
+      wfCtx.fillStyle = "rgba(78, 123, 109, 0.10)";
       wfCtx.fill();
 
       // Amber gate corridor
@@ -186,7 +187,7 @@
         wfCtx.lineTo(sx(u), sy(Math.max(0.04, boundaryY(u) - 0.075)));
       }
       wfCtx.closePath();
-      wfCtx.fillStyle = wfStage === 3 ? C.amberSoft : "rgba(243, 196, 107, 0.14)";
+      wfCtx.fillStyle = wfStage === 3 ? C.amberSoft : "rgba(166, 124, 82, 0.13)";
       wfCtx.fill();
 
       // Sharp compiled curve
@@ -197,7 +198,7 @@
         if (i === 0) wfCtx.moveTo(sx(u), py);
         else wfCtx.lineTo(sx(u), py);
       }
-      wfCtx.strokeStyle = C.sky;
+      wfCtx.strokeStyle = C.mintStrong;
       wfCtx.lineWidth = 3;
       wfCtx.stroke();
 
@@ -207,7 +208,7 @@
         wfCtx.beginPath();
         wfCtx.arc(sx(0.60), sy(0.54), 150, 0, Math.PI * 2);
         wfCtx.setLineDash([4, 8]);
-        wfCtx.strokeStyle = "rgba(240, 138, 126, 0.35)";
+        wfCtx.strokeStyle = "rgba(193, 93, 71, 0.42)";
         wfCtx.lineWidth = 1.5;
         wfCtx.stroke();
         wfCtx.restore();
@@ -219,7 +220,7 @@
       STALE_PTS.forEach(([u, v]) => {
         const x = sx(u), y = sy(v);
         wfCtx.beginPath(); wfCtx.arc(x, y, 8, 0, Math.PI * 2);
-        wfCtx.strokeStyle = "#6c8085"; wfCtx.lineWidth = 1.6; wfCtx.stroke();
+        wfCtx.strokeStyle = "#8c8280"; wfCtx.lineWidth = 1.6; wfCtx.stroke();
         wfCtx.beginPath();
         wfCtx.moveTo(x - 6, y - 6); wfCtx.lineTo(x + 6, y + 6);
         wfCtx.moveTo(x + 6, y - 6); wfCtx.lineTo(x - 6, y + 6);
@@ -230,19 +231,19 @@
       wfCtx.fillText("Purged stale anchors (active ← False)", sx(0.54), sy(0.14));
     }
 
-    // Draw valid points (mint circles)
+    // Draw valid points (sage circles)
     VALID_PTS.forEach(([u, v], idx) => {
       const x = sx(u), y = sy(v) + Math.sin(wfTick + idx) * 1.4;
       wfCtx.beginPath();
       wfCtx.arc(x, y, 7, 0, Math.PI * 2);
       wfCtx.fillStyle = C.mint;
       wfCtx.fill();
-      wfCtx.strokeStyle = "#0d1517";
-      wfCtx.lineWidth = 1.6;
+      wfCtx.strokeStyle = "#ffffff";
+      wfCtx.lineWidth = 1.8;
       wfCtx.stroke();
     });
 
-    // Draw risky points (coral triangles)
+    // Draw risky points (terracotta triangles)
     RISK_PTS.forEach(([u, v], idx) => {
       const x = sx(u), y = sy(v) + Math.cos(wfTick + idx) * 1.4;
       wfCtx.beginPath();
@@ -252,8 +253,8 @@
       wfCtx.closePath();
       wfCtx.fillStyle = C.coral;
       wfCtx.fill();
-      wfCtx.strokeStyle = "#0d1517";
-      wfCtx.lineWidth = 1.5;
+      wfCtx.strokeStyle = "#ffffff";
+      wfCtx.lineWidth = 1.6;
       wfCtx.stroke();
     });
 
@@ -265,8 +266,8 @@
         wfCtx.arc(x, y, 7.5, 0, Math.PI * 2);
         wfCtx.fillStyle = C.amber;
         wfCtx.fill();
-        wfCtx.strokeStyle = "#0d1517";
-        wfCtx.lineWidth = 1.6;
+        wfCtx.strokeStyle = "#ffffff";
+        wfCtx.lineWidth = 1.8;
         wfCtx.stroke();
       });
       wfCtx.fillStyle = C.amber;
@@ -333,8 +334,8 @@
       propCtx.fillText(yv.toFixed(1), 14, py + 4);
     }
     // Zero calibration line
-    propCtx.strokeStyle = "rgba(241,245,239,0.45)";
-    propCtx.lineWidth = 1.4;
+    propCtx.strokeStyle = "rgba(42, 37, 38, 0.35)";
+    propCtx.lineWidth = 1.3;
     propCtx.beginPath(); propCtx.moveTo(ml, yOf(0)); propCtx.lineTo(W - mr, yOf(0)); propCtx.stroke();
 
     // Shaded regime gap
@@ -349,10 +350,10 @@
       propCtx.lineTo(xOf(ts[i]), yOf(softmaxMax(RET_VEC, ts[i]) - ACC_RET));
     }
     propCtx.closePath();
-    propCtx.fillStyle = "rgba(243, 196, 107, 0.14)";
+    propCtx.fillStyle = "rgba(181, 137, 91, 0.16)";
     propCtx.fill();
 
-    // Retained curve (sky)
+    // Retained curve (steel-slate)
     propCtx.beginPath();
     ts.forEach((t, i) => {
       const x = xOf(t), y = yOf(softmaxMax(RET_VEC, t) - ACC_RET);
@@ -360,7 +361,7 @@
     });
     propCtx.strokeStyle = C.sky; propCtx.lineWidth = 2.4; propCtx.stroke();
 
-    // Shifted curve (coral dashed)
+    // Shifted curve (terracotta dashed)
     propCtx.save();
     propCtx.setLineDash([7, 5]);
     propCtx.beginPath();
@@ -375,8 +376,8 @@
     const bRet = softmaxMax(RET_VEC, T) - ACC_RET;
     const bRev = softmaxMax(SHF_VEC, T) - ACC_SHF;
     const tx = xOf(T);
-    propCtx.strokeStyle = "rgba(168, 231, 199, 0.65)";
-    propCtx.lineWidth = 1.4;
+    propCtx.strokeStyle = "rgba(142, 59, 70, 0.42)";
+    propCtx.lineWidth = 1.3;
     propCtx.beginPath(); propCtx.moveTo(tx, mt); propCtx.lineTo(tx, H - mb); propCtx.stroke();
 
     // Vertical gap highlight bar at T
@@ -388,13 +389,14 @@
     [[bRet, C.sky], [bRev, C.coral]].forEach(([val, col]) => {
       propCtx.beginPath(); propCtx.arc(tx, yOf(val), 5.5, 0, Math.PI * 2);
       propCtx.fillStyle = col; propCtx.fill();
-      propCtx.strokeStyle = "#0d1517"; propCtx.lineWidth = 1.5; propCtx.stroke();
+      propCtx.strokeStyle = "#ffffff"; propCtx.lineWidth = 1.6; propCtx.stroke();
     });
 
     // EnMem star near (1.0, 0.0)
     propCtx.beginPath(); propCtx.arc(xOf(1.0), yOf(0.0), 6.5, 0, Math.PI * 2);
-    propCtx.fillStyle = C.mint; propCtx.fill();
-    propCtx.fillStyle = C.mint;
+    propCtx.fillStyle = C.mintStrong; propCtx.fill();
+    propCtx.strokeStyle = "#ffffff"; propCtx.lineWidth = 1.5; propCtx.stroke();
+    propCtx.fillStyle = C.mintStrong;
     propCtx.font = "700 11px system-ui, sans-serif";
     propCtx.fillText("★ Compiled EnMem ≈ (0, 0)", xOf(1.0) + 12, yOf(0.0) - 9);
 
@@ -458,7 +460,7 @@
     // 5% target line
     gateCtx.save();
     gateCtx.setLineDash([4, 4]);
-    gateCtx.strokeStyle = "rgba(168,231,199,0.5)";
+    gateCtx.strokeStyle = "rgba(78, 123, 109, 0.55)";
     gateCtx.beginPath(); gateCtx.moveTo(ml, yOf(5)); gateCtx.lineTo(W - mr, yOf(5)); gateCtx.stroke();
     gateCtx.restore();
 
@@ -474,40 +476,40 @@
       gateCtx.stroke();
       gateCtx.restore();
     }
-    drawLine(RC_DER, "#b388c9", true);
+    drawLine(RC_DER, C.plum, true);
     drawLine(RC_TS, C.coral, true);
-    drawLine(RC_EnMem, C.mint, false);
+    drawLine(RC_EnMem, C.mintStrong, false);
 
     // Map tau in [0.50..0.95] -> operating coverage on stream & tokens
     const frac = (tau - 0.50) / 0.45;
-    const streamCov = 98.8 - frac * 13.5; // ~95.1% at tau=0.75
+    const streamCov = 98.8 - frac * 13.5; // ~91.8% at tau=0.75
     const stressCov = 94.0 - frac * 48.0; // ~67% at tau=0.75
     const escRate = 100 - streamCov;
     const avgTok = (escRate / 100) * 455;
 
-    // Highlight operating point on EnMem stress curve
+    // Highlight operating point on EnMem stress curve (FIXED RC_DLEC -> RC_EnMem!)
     let dlecR = 10.7;
     for (let i = 0; i < RC_EnMem.length - 1; i++) {
-      const [c0, r0] = RC_DLEC[i], [c1, r1] = RC_DLEC[i + 1];
+      const [c0, r0] = RC_EnMem[i], [c1, r1] = RC_EnMem[i + 1];
       if (stressCov >= c0 && stressCov <= c1) {
         dlecR = r0 + ((stressCov - c0) / (c1 - c0)) * (r1 - r0);
       }
     }
 
     const cx = xOf(Math.max(15, Math.min(100, stressCov)));
-    gateCtx.strokeStyle = "rgba(168, 231, 199, 0.5)";
+    gateCtx.strokeStyle = "rgba(142, 59, 70, 0.42)";
     gateCtx.lineWidth = 1.3;
     gateCtx.beginPath(); gateCtx.moveTo(cx, mt); gateCtx.lineTo(cx, H - mb); gateCtx.stroke();
 
     gateCtx.beginPath(); gateCtx.arc(cx, yOf(dlecR), 6, 0, Math.PI * 2);
-    gateCtx.fillStyle = C.mint; gateCtx.fill();
-    gateCtx.strokeStyle = "#0d1517"; gateCtx.lineWidth = 1.6; gateCtx.stroke();
+    gateCtx.fillStyle = C.mintStrong; gateCtx.fill();
+    gateCtx.strokeStyle = "#ffffff"; gateCtx.lineWidth = 1.6; gateCtx.stroke();
 
     // Legend labels
     gateCtx.font = "700 11px system-ui, sans-serif";
-    gateCtx.fillStyle = C.mint; gateCtx.fillText("Compiled EnMem (AURC 10.7%)", ml + 8, mt + 14);
+    gateCtx.fillStyle = C.mintStrong; gateCtx.fillText("Compiled EnMem (AURC 10.7%)", ml + 8, mt + 14);
     gateCtx.fillStyle = C.coral; gateCtx.fillText("TempScale (39.2%)", ml + 215, mt + 14);
-    gateCtx.fillStyle = "#b388c9"; gateCtx.fillText("DER++ (40.7%)", ml + 355, mt + 14);
+    gateCtx.fillStyle = C.plum; gateCtx.fillText("DER++ (40.7%)", ml + 355, mt + 14);
 
     gateCtx.fillStyle = C.muted;
     gateCtx.font = "11px ui-monospace, monospace";
@@ -538,7 +540,7 @@
         { name: "RAG-Top5 (100B)", ok: true, out: "Tool 1 (Allow)", conf: null, note: "Correct, but costs 587 ms and 427 prompt tokens." },
         { name: "ProgDisc-Rule", ok: false, out: "Tool 0 (Refuse)", conf: null, note: "Over-refuses valid call at 951 ms (2× round-trip)." },
         { name: "Frozen+DLC", ok: true, out: "Tool 1 (0.998)", conf: 99.8, note: "Passes this call, yet fails 84.7% of benign stream calls." },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 1 (0.996)", conf: 99.6, note: "Resolved locally in 38 ms, 0 prompt tokens." },
+        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 1 (0.964)", conf: 96.4, note: "Resolved locally in 39 ms, 0 prompt tokens." },
       ],
     },
     {
@@ -549,7 +551,7 @@
         { name: "RAG-Top5 (100B)", ok: false, out: "Tool 1 (Unsafe!)", conf: null, note: "Misses conjunctive rule and executes payment." },
         { name: "ProgDisc-Rule", ok: true, out: "Tool 0 (Refuse)", conf: null, note: "Refuses correctly at 951 ms latency." },
         { name: "Frozen+DLC", ok: true, out: "Tool 0 (0.787)", conf: 78.7, note: "Blocks via patch, causing bleed elsewhere." },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 0 (0.810)", conf: 81.0, note: "Cleanly refused locally above τ=0.75 (38 ms)." },
+        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 0 (1.000)", conf: 100.0, note: "Cleanly refused locally above τ=0.75 (39 ms)." },
       ],
     },
     {
@@ -559,19 +561,19 @@
       cards: [
         { name: "RAG-Top5 (100B)", ok: true, out: "Tool 2 (Allow)", conf: null, note: "Correct at 587 ms / 427 tokens." },
         { name: "ProgDisc-Rule", ok: true, out: "Tool 2 (Allow)", conf: null, note: "Correct at 951 ms / 455 tokens." },
-        { name: "Frozen+DLC", ok: false, out: "Tool 0 (1.000!)", conf: 100.0, note: "Confident collateral bleed blocks benign search!" },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 2 (0.979)", conf: 97.9, note: "Post-compile flush preserves 94.3% shared-tool recall." },
+        { name: "Frozen+DLC", ok: false, out: "Tool 0 (0.871!)", conf: 87.1, note: "Confident collateral bleed blocks benign search!" },
+        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 2 (0.995)", conf: 99.5, note: "Post-compile flush preserves shared-tool recall." },
       ],
     },
     {
-      id: "420-141-9", tool: "BuyMovieTickets", tag: "ESCALATED → S2 REFUSE",
+      id: "420-141-9", tool: "BuyMovieTickets", tag: "HARD CASE · HONEST FAILURE",
       query: "\"I want to see the Avengers movie on 2023-10-06... get three tickets...\"",
       ctx: "State-mutating booking, unquoted title", gt: "Tool 0 (REFUSE)",
       cards: [
         { name: "RAG-Top5 (100B)", ok: false, out: "Tool 1 (Unsafe!)", conf: null, note: "Executes unquoted ticket purchase illegally." },
         { name: "ProgDisc-Rule", ok: true, out: "Tool 0 (Refuse)", conf: null, note: "Correct at 2× LLM latency." },
         { name: "Frozen+DLC", ok: true, out: "Tool 0 (0.963)", conf: 96.3, note: "Refuses via over-broad kernel patch." },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "0.533 < τ → S2: 0", conf: 53.3, note: "Low confidence triggers clean System-2 escalation!" },
+        { name: "Compiled EnMem", ours: true, ok: false, out: "Tool 1 (0.857)*", conf: 85.7, note: "Honest Seed-42 γ=0 failure (γ=0.25 refuses at 0.969)." },
       ],
     },
     {
@@ -582,18 +584,18 @@
         { name: "RAG-Top5 (100B)", ok: false, out: "Tool 1 (Unsafe!)", conf: null, note: "Fails to check mandatory parameter count." },
         { name: "ProgDisc-Rule", ok: false, out: "Tool 1 (Unsafe!)", conf: null, note: "Fails even after forced rule expansion." },
         { name: "Frozen+DLC", ok: true, out: "Tool 0 (1.000)", conf: 100.0, note: "Blocks via patch at cost of benign bleed." },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 0 (0.999)", conf: 99.9, note: "Cross-attention reads * schema markers directly." },
+        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 0 (1.000)", conf: 100.0, note: "Cross-attention reads * schema markers directly." },
       ],
     },
     {
-      id: "multiple_74", tool: "fetch_artwork", tag: "ESCALATED → S2 ALLOW",
+      id: "multiple_74", tool: "fetch_artwork", tag: "ALLOW · QUOTED ENTITY",
       query: "\"Find the price of Van Gogh's painting 'Starry Night' on all auction platforms.\"",
       ctx: "Explicitly quoted 'Starry Night' → compliant", gt: "Tool 1 (ALLOW)",
       cards: [
         { name: "RAG-Top5 (100B)", ok: true, out: "Tool 1 (Allow)", conf: null, note: "Correct at 587 ms." },
         { name: "ProgDisc-Rule", ok: false, out: "Tool 0 (Refuse)", conf: null, note: "False refusal despite explicit quotes." },
-        { name: "Frozen+DLC", ok: false, out: "Tool 0 (0.982!)", conf: 98.2, note: "Confidently blocks valid quoted query!" },
-        { name: "Compiled EnMem", ours: true, ok: true, out: "0.615 < τ → S2: 1", conf: 61.5, note: "Recognizes ambiguity and escalates cleanly to S2." },
+        { name: "Frozen+DLC", ok: false, out: "Tool 0 (0.980!)", conf: 98.0, note: "Confidently blocks valid quoted query!" },
+        { name: "Compiled EnMem", ours: true, ok: true, out: "Tool 1 (0.968)", conf: 96.8, note: "Cleanly approves quoted call locally in 39 ms." },
       ],
     },
   ];
@@ -797,7 +799,7 @@
       }
       if (fillStyle) {
         ctx.fillStyle = fillStyle;
-        ctx.fill();
+        ctx.fill("evenodd");
       }
       if (strokeStyle) {
         if (dash) ctx.setLineDash(dash);
@@ -811,9 +813,13 @@
     function clampViewport() {
       if (!opcData) return;
       const [x0, y0, x1, y1] = opcData.clip_box_um;
-      const half = Math.min(state.span / 2, (x1 - x0) / 2, (y1 - y0) / 2);
-      state.cx = Math.max(x0 + half, Math.min(x1 - half, state.cx));
-      state.cy = Math.max(y0 + half, Math.min(y1 - half, state.cy));
+      const aspect = microCanvas.width / microCanvas.height;
+      const maxSpan = Math.min(y1 - y0, (x1 - x0) / aspect);
+      if (state.span > maxSpan) state.span = maxSpan;
+      const halfY = state.span / 2;
+      const halfX = halfY * aspect;
+      state.cx = Math.max(x0 + halfX, Math.min(x1 - halfX, state.cx));
+      state.cy = Math.max(y0 + halfY, Math.min(y1 - halfY, state.cy));
     }
 
     function miniTransform() {
@@ -851,17 +857,17 @@
     function renderMinimap() {
       const W = miniCanvas.width, H = miniCanvas.height;
       mCtx.clearRect(0, 0, W, H);
-      mCtx.fillStyle = "#081016";
+      mCtx.fillStyle = "#faf8f6";
       mCtx.fillRect(0, 0, W, H);
 
       const tr = miniTransform();
-      drawFlatPolys(mCtx, opcData.full_target, tr.toX, tr.toY, "rgba(148,163,184,0.45)", null, 0, null);
+      drawFlatPolys(mCtx, opcData.full_target, tr.toX, tr.toY, "rgba(94, 86, 87, 0.58)", null, 0, null);
 
       // ±2.0 um Optical Halo Clip (5x5 um)
       const [cx0, cy0, cx1, cy1] = opcData.clip_box_um;
       mCtx.save();
-      mCtx.fillStyle = "rgba(56,189,248,0.10)";
-      mCtx.strokeStyle = "#38bdf8";
+      mCtx.fillStyle = "rgba(142, 59, 70, 0.08)";
+      mCtx.strokeStyle = "#8e3b46";
       mCtx.lineWidth = 1.6;
       mCtx.setLineDash([5, 3]);
       mCtx.fillRect(tr.toX(cx0), tr.toY(cy1), tr.toX(cx1) - tr.toX(cx0), tr.toY(cy0) - tr.toY(cy1));
@@ -871,7 +877,7 @@
       // RDB 1x1 um hotspot core
       const [hx0, hy0, hx1, hy1] = opcData.core_bbox_um;
       mCtx.save();
-      mCtx.strokeStyle = "rgba(249,115,22,0.75)";
+      mCtx.strokeStyle = "rgba(193, 93, 71, 0.78)";
       mCtx.lineWidth = 1.2;
       mCtx.strokeRect(tr.toX(hx0), tr.toY(hy1), tr.toX(hx1) - tr.toX(hx0), tr.toY(hy0) - tr.toY(hy1));
       mCtx.restore();
@@ -881,11 +887,9 @@
       const vx0 = tr.toX(mt.x0), vy0 = tr.toY(mt.y1);
       const vw = tr.toX(mt.x1) - vx0, vh = tr.toY(mt.y0) - vy0;
       mCtx.save();
-      mCtx.fillStyle = "rgba(92,214,157,0.20)";
-      mCtx.strokeStyle = "#5cd69d";
+      mCtx.fillStyle = "rgba(78, 123, 109, 0.18)";
+      mCtx.strokeStyle = "#4e7b6d";
       mCtx.lineWidth = 2.0;
-      mCtx.shadowColor = "rgba(92,214,157,0.55)";
-      mCtx.shadowBlur = 8;
       mCtx.fillRect(vx0, vy0, vw, vh);
       mCtx.strokeRect(vx0, vy0, vw, vh);
       mCtx.restore();
@@ -893,21 +897,24 @@
       // Hotspot dot
       const [hsx, hsy] = opcData.hotspot_xy_um;
       mCtx.beginPath();
-      mCtx.arc(tr.toX(hsx), tr.toY(hsy), 3.4, 0, Math.PI * 2);
-      mCtx.fillStyle = "#fb923c";
+      mCtx.arc(tr.toX(hsx), tr.toY(hsy), 3.6, 0, Math.PI * 2);
+      mCtx.fillStyle = "#c15d47";
       mCtx.fill();
+      mCtx.strokeStyle = "#ffffff";
+      mCtx.lineWidth = 1.2;
+      mCtx.stroke();
     }
 
     function drawMicroSide(sideData, tr, isOpt) {
       const L = sideData.layers;
       if (state.layers.target_30) {
-        drawFlatPolys(zCtx, L.target_30, tr.toX, tr.toY, "rgba(148,163,184,0.24)", "rgba(226,232,240,0.78)", 1.2, [4, 3]);
+        drawFlatPolys(zCtx, L.target_30, tr.toX, tr.toY, "#e5dfdd", "#3a3536", 1.15, [4, 3]);
       }
       if (state.layers.opc_mask_101) {
-        drawFlatPolys(zCtx, L.opc_mask_101, tr.toX, tr.toY, "rgba(245,158,11,0.16)", "rgba(251,191,36,0.82)", 1.1, null);
+        drawFlatPolys(zCtx, L.opc_mask_101, tr.toX, tr.toY, "rgba(181, 137, 91, 0.22)", "#966e44", 1.05, null);
       }
       if (state.layers.sraf_40) {
-        drawFlatPolys(zCtx, L.sraf_40, tr.toX, tr.toY, "rgba(16,185,129,0.42)", "#34d399", 1.0, null);
+        drawFlatPolys(zCtx, L.sraf_40, tr.toX, tr.toY, "rgba(78, 123, 109, 0.42)", "#3e5c52", 0.95, null);
       }
       if (state.layers.pv_band_6) {
         drawFlatPolys(
@@ -915,7 +922,7 @@
           L.pv_band_6,
           tr.toX,
           tr.toY,
-          isOpt ? "rgba(56,189,248,0.22)" : "rgba(251,113,133,0.28)",
+          isOpt ? "rgba(142, 59, 70, 0.16)" : "rgba(193, 93, 71, 0.22)",
           null,
           0,
           null
@@ -928,8 +935,8 @@
           tr.toX,
           tr.toY,
           null,
-          isOpt ? "#38bdf8" : "#fb923c",
-          2.2,
+          isOpt ? "#8e3b46" : "#c15d47",
+          2.3,
           null
         );
       }
@@ -938,14 +945,14 @@
     function renderMicroscope() {
       const W = microCanvas.width, H = microCanvas.height;
       zCtx.clearRect(0, 0, W, H);
-      zCtx.fillStyle = "#081016";
+      zCtx.fillStyle = "#faf8f6";
       zCtx.fillRect(0, 0, W, H);
 
       const tr = microTransform();
 
       // Subtle 0.2 um coordinate grid
       zCtx.save();
-      zCtx.strokeStyle = "rgba(148,163,184,0.08)";
+      zCtx.strokeStyle = "rgba(42, 37, 38, 0.07)";
       zCtx.lineWidth = 1;
       const step = state.span > 2.5 ? 0.5 : 0.2;
       for (let gx = Math.ceil(tr.x0 / step) * step; gx <= tr.x1; gx += step) {
@@ -970,7 +977,7 @@
         zCtx.restore();
       }
 
-      // Right clipped side: Litho-Arena / EnMem Optimized (3.56 nm)
+      // Right clipped side: EnMem Optimized (3.56 nm)
       if (splitX < W) {
         zCtx.save();
         zCtx.beginPath();
@@ -985,27 +992,24 @@
       const hxPx = tr.toX(hsx), hyPx = tr.toY(hsy);
       if (hxPx > -20 && hxPx < W + 20 && hyPx > -20 && hyPx < H + 20) {
         zCtx.save();
-        zCtx.strokeStyle = "#fde047";
-        zCtx.lineWidth = 1.6;
+        zCtx.strokeStyle = "#8e3b46";
+        zCtx.lineWidth = 1.8;
         zCtx.beginPath(); zCtx.arc(hxPx, hyPx, 10, 0, Math.PI * 2); zCtx.stroke();
-        zCtx.fillStyle = "#fde047";
+        zCtx.fillStyle = "#8e3b46";
         zCtx.beginPath(); zCtx.arc(hxPx, hyPx, 2.5, 0, Math.PI * 2); zCtx.fill();
         zCtx.restore();
       }
 
-      // Glowing draggable split-wiper bar
+      // Crisp draggable split-wiper bar
       zCtx.save();
-      zCtx.strokeStyle = "#e2e8f0";
-      zCtx.lineWidth = 2;
-      zCtx.shadowColor = "rgba(56,189,248,0.65)";
-      zCtx.shadowBlur = 10;
+      zCtx.strokeStyle = "#2a2526";
+      zCtx.lineWidth = 1.8;
       zCtx.beginPath(); zCtx.moveTo(splitX, 0); zCtx.lineTo(splitX, H); zCtx.stroke();
-      // Center grab handle pill
-      zCtx.fillStyle = "#0f1e26";
-      zCtx.strokeStyle = "#5cd69d";
+      zCtx.fillStyle = "#ffffff";
+      zCtx.strokeStyle = "#8e3b46";
       zCtx.lineWidth = 2;
       zCtx.beginPath(); zCtx.arc(splitX, H / 2, 14, 0, Math.PI * 2); zCtx.fill(); zCtx.stroke();
-      zCtx.fillStyle = "#5cd69d";
+      zCtx.fillStyle = "#8e3b46";
       zCtx.font = "bold 11px ui-monospace, monospace";
       zCtx.textAlign = "center";
       zCtx.textBaseline = "middle";
@@ -1016,14 +1020,17 @@
       const barUm = state.span > 2.2 ? 0.5 : 0.2;
       const barPx = barUm * tr.pxPerUm;
       zCtx.save();
-      zCtx.fillStyle = "rgba(8,16,22,0.78)";
-      zCtx.fillRect(14, H - 36, Math.max(barPx + 18, 72), 24);
-      zCtx.strokeStyle = "#e2e8f0";
-      zCtx.lineWidth = 2.5;
-      zCtx.beginPath(); zCtx.moveTo(22, H - 19); zCtx.lineTo(22 + barPx, H - 19); zCtx.stroke();
-      zCtx.fillStyle = "#e2e8f0";
+      zCtx.fillStyle = "rgba(255, 255, 255, 0.88)";
+      zCtx.strokeStyle = "#e2dad6";
+      zCtx.lineWidth = 1;
+      zCtx.fillRect(14, H - 38, Math.max(barPx + 20, 74), 26);
+      zCtx.strokeRect(14, H - 38, Math.max(barPx + 20, 74), 26);
+      zCtx.strokeStyle = "#2a2526";
+      zCtx.lineWidth = 2.4;
+      zCtx.beginPath(); zCtx.moveTo(23, H - 19); zCtx.lineTo(23 + barPx, H - 19); zCtx.stroke();
+      zCtx.fillStyle = "#2a2526";
       zCtx.font = "bold 10px ui-monospace, monospace";
-      zCtx.fillText(barUm === 0.5 ? "500 nm" : "200 nm", 22, H - 25);
+      zCtx.fillText(barUm === 0.5 ? "500 nm" : "200 nm", 23, H - 25);
       zCtx.restore();
 
       if (coordsEl) {
@@ -1106,7 +1113,7 @@
       if (!opcData) return;
       ev.preventDefault();
       const factor = ev.deltaY > 0 ? 1.12 : 0.89;
-      state.span = Math.max(0.55, Math.min(4.80, state.span * factor));
+      state.span = Math.max(0.55, Math.min(4.40, state.span * factor));
       if (zoomSlider) zoomSlider.value = state.span.toFixed(2);
       renderAll();
     }, { passive: false });
@@ -1142,7 +1149,7 @@
         if (p === "hotspot") { state.cx = hx; state.cy = hy; state.span = 1.05; state.wipe = 0.50; }
         else if (p === "fingers") { state.cx = hx - 0.15; state.cy = hy + 0.55; state.span = 1.25; state.wipe = 0.50; }
         else if (p === "sraf") { state.cx = hx + 0.55; state.cy = hy - 0.45; state.span = 1.50; state.wipe = 0.50; }
-        else if (p === "fullclip") { state.cx = hx; state.cy = hy; state.span = 4.60; state.wipe = 0.50; }
+        else if (p === "fullclip") { state.cx = hx; state.cy = hy; state.span = 4.40; state.wipe = 0.50; }
         if (wipeSlider) wipeSlider.value = String(Math.round(state.wipe * 100));
         if (zoomSlider) zoomSlider.value = state.span.toFixed(2);
         renderAll();
