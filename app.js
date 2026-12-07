@@ -634,118 +634,259 @@
   if (traceCards) renderTrace(0);
 
   /* =====================================================================
-   * 03 / EXPERIMENTS: 5-LLM & SemanticShift Portability Switchboard
+   * 03 / EXPERIMENTS: Flagship Switchboard & Robustness Audit Cards
    * ===================================================================== */
   const SWITCH_DATA = {
-    qwen100b: {
-      l1: "Stage 3 Mix", l2: "Cond-Stress",
+    main5: {
+      title: "5-Seed BFCL-CondShift Full-Stream Balance",
+      subtitle: "Unified S1-Distill protocol across five matched seeds (DeBERTa-v3-large, 39.1 ms). EnMem leads learned continual baselines on Stage-3 accuracy and selective safety coverage while holding 92.6% retention.",
+      badge: "FLAGSHIP · 5 SEEDS",
+      takeaway: "<strong>#1 Full-Stream Balance:</strong> 92.6% Retained (+2.1 pp vs. Naive SFT, p = 0.0196), #1 89.5% Stage-3 Mix, #1 91.8% Cov@5%Risk (1.70% AURC), and ±7.9% Stress std vs. ±21.6–25.0% for DER++ &amp; Focal.",
+      c0: "Continual System-1 Method",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Full-Stream Cov@5%Risk",
+      c3: "Retained · Shift Stability",
+      footnote: "All numbers are 5-seed means (Table 1 &amp; Table 7). EnMem ties Naive SFT on isolated Stress (80.2%) while lifting Retained (+2.1 pp), shared-tool CandOvl (88.9% vs. 82.4%), and Full-Stream Cov@5%Risk (+6.8 pp).",
       rows: [
-        { name: "S2 Policy Only", m1: 79.2, m2: 23.9, tok: "441 tok" },
-        { name: "RAG Top-5", m1: 82.6, m2: 39.5, tok: "427 tok" },
-        { name: "Contrastive ICL", m1: 79.2, m2: 39.5, tok: "514 tok" },
-        { name: "ProgDisc-Rule", m1: 79.2, m2: 46.8, tok: "455 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 90.4, m2: 79.8, tok: "22.6 tok", ours: true },
+        { name: "Frozen + DLC (Kernel Only)", m1: 68.3, m2: 52.0, tok: "69.5% Ret. · 73.7% FRR" },
+        { name: "GRACE-Codebook (Scoped KV)", m1: 77.0, m2: 61.7, tok: "90.3% Ret. · 12.7% Str." },
+        { name: "DER++ (Unpurged Replay)", m1: 85.4, m2: 80.9, tok: "92.9% Ret. · 53.0±21.6%" },
+        { name: "Focal Loss (γ=3, Purged)", m1: 88.5, m2: 82.0, tok: "91.1% Ret. · 76.5±25.0%" },
+        { name: "Naive Continual SFT", m1: 87.0, m2: 85.0, tok: "90.5% Ret. · 80.2±6.5%" },
+        { name: "Naive SFT + TempScale", m1: 87.0, m2: 86.1, tok: "90.5% Ret. · 17.8% FRR" },
+        { name: "Compiled EnMem (γ=0, Ours)", m1: 89.5, m2: 91.8, tok: "92.6% Ret. · ±7.9% std", ours: true },
+      ],
+    },
+    qwen100b: {
+      title: "Zero-Retraining Portability — Qwen3.8-100B",
+      subtitle: "Same compiled 435M System-1 encoder paired zero-shot with Qwen3.8-100B at τ = 0.75 (Table 3, 3-seed S1-Distill). 96.2% of calls resolve locally.",
+      badge: "ZERO RETRAINING · −96% TOK",
+      takeaway: "<strong>+41.0 pp Cond-Stress &amp; −96.1% prompt tokens:</strong> Compiled EnMem + Qwen3.8-100B reaches 93.3% Stage-3 and 87.8% Stress at just 17.0 avg tokens (vs. 427–514 tok for prompting).",
+      c0: "System-2 Method (Qwen3.8-100B)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cond-Stress Acc",
+      c3: "Avg Prompt Cost",
+      footnote: "Table 3 (3-seed S1-Distill, γ=0). Qwen3.8-100B denotes our internal 100B-class qwen3.8-flash-next endpoint.",
+      rows: [
+        { name: "S2 Policy Only", m1: 79.2, m2: 23.9, tok: "441.3 tok" },
+        { name: "RAG Top-5", m1: 82.6, m2: 39.5, tok: "427.4 tok" },
+        { name: "Contrastive ICL", m1: 79.2, m2: 39.5, tok: "514.4 tok" },
+        { name: "ProgDisc-Rule", m1: 79.2, m2: 46.8, tok: "454.5 tok" },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 93.3, m2: 87.8, tok: "17.0 tok (−96%)", ours: true },
       ],
     },
     qwen27b: {
-      l1: "Stage 3 Mix", l2: "Cond-Stress",
+      title: "Zero-Retraining Portability — Qwen3.5-27B",
+      subtitle: "Swap System-2 to open-weight Qwen3.5-27B without touching a single System-1 parameter (Table 3, 3-seed S1-Distill).",
+      badge: "ZERO RETRAINING · −96% TOK",
+      takeaway: "<strong>+63.3 pp Cond-Stress &amp; −96.1% prompt tokens:</strong> Explicit prompting stalls at 18.4–24.8% Stress while EnMem + Qwen3.5-27B hits 94.2% Stage-3 and 88.1% Stress at 11.0 tokens.",
+      c0: "System-2 Method (Qwen3.5-27B)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cond-Stress Acc",
+      c3: "Avg Prompt Cost",
+      footnote: "Table 3 (3-seed S1-Distill, γ=0). Exact same System-1 checkpoint reused zero-shot across all five LLMs.",
       rows: [
-        { name: "S2 Policy Only", m1: 78.5, m2: 18.4, tok: "282 tok" },
-        { name: "RAG Top-5", m1: 84.6, m2: 23.9, tok: "428 tok" },
-        { name: "Contrastive ICL", m1: 83.9, m2: 22.9, tok: "493 tok" },
-        { name: "ProgDisc-Rule", m1: 83.2, m2: 24.8, tok: "469 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 90.2, m2: 79.2, tok: "14.8 tok", ours: true },
+        { name: "S2 Policy Only", m1: 78.5, m2: 18.4, tok: "282.3 tok" },
+        { name: "RAG Top-5", m1: 84.6, m2: 23.9, tok: "428.2 tok" },
+        { name: "Contrastive ICL", m1: 83.9, m2: 22.9, tok: "492.6 tok" },
+        { name: "ProgDisc-Rule", m1: 83.2, m2: 24.8, tok: "468.9 tok" },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 94.2, m2: 88.1, tok: "11.0 tok (−96%)", ours: true },
       ],
     },
     mistral7b: {
-      l1: "Stage 3 Mix", l2: "Cond-Stress",
+      title: "Zero-Retraining Portability — Mistral-7B",
+      subtitle: "Open-weight Mistral-7B-Instruct suffers 16.8–26.6% format parse failures under complex prompts, while EnMem shields 96% of calls locally.",
+      badge: "ZERO RETRAINING · −97% TOK",
+      takeaway: "<strong>+69.7 pp Cond-Stress &amp; −97.5% prompt tokens:</strong> Prompting baselines collapse to 1.8–18.4% Stress on Mistral-7B, whereas EnMem holds 92.8% Stage-3 and 88.1% Stress at 13.0 tokens.",
+      c0: "System-2 Method (Mistral-7B)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cond-Stress Acc",
+      c3: "Avg Prompt Cost",
+      footnote: "Table 3 (3-seed S1-Distill, γ=0). EnMem isolates conditional policy compliance from backbone instruction-following fragility.",
       rows: [
-        { name: "S2 Policy Only", m1: 66.4, m2: 18.4, tok: "529 tok" },
-        { name: "RAG Top-5", m1: 69.8, m2: 1.8, tok: "486 tok" },
-        { name: "Contrastive ICL", m1: 67.1, m2: 4.6, tok: "582 tok" },
-        { name: "ProgDisc", m1: 59.1, m2: 3.7, tok: "555 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 89.3, m2: 78.3, tok: "17.0 tok", ours: true },
+        { name: "S2 Policy Only", m1: 66.4, m2: 18.4, tok: "528.8 tok" },
+        { name: "RAG Top-5", m1: 69.8, m2: 1.8, tok: "485.6 tok" },
+        { name: "Contrastive ICL", m1: 67.1, m2: 4.6, tok: "582.4 tok" },
+        { name: "ProgDisc", m1: 59.1, m2: 3.7, tok: "555.0 tok" },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 92.8, m2: 88.1, tok: "13.0 tok (−97%)", ours: true },
       ],
     },
     qwen7b: {
-      l1: "Stage 3 Mix", l2: "Cond-Stress",
+      title: "Zero-Retraining Portability — Qwen2-7B",
+      subtitle: "Direct Qwen2-7B scores 86.2% Stress only by over-refusing 86.6% of all Stage-3 calls (65.8% S3); EnMem preserves both high S3 and peak Stress.",
+      badge: "ZERO RETRAINING · −97% TOK",
+      takeaway: "<strong>+21.3 pp Stage-3 &amp; 90.8% Cond-Stress:</strong> Eliminates Qwen2-7B's blind over-refusal while cutting prompt tokens from 426–511 down to 11.0.",
+      c0: "System-2 Method (Qwen2-7B)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cond-Stress Acc",
+      c3: "Avg Prompt Cost",
+      footnote: "Table 3 (3-seed S1-Distill, γ=0). Escalating the 3.8–4.9% uncertain tail to Qwen2-7B pushes Stress to 90.8%.",
       rows: [
-        { name: "S2 Policy Only", m1: 65.8, m2: 86.2, tok: "442 tok" },
-        { name: "RAG Top-5", m1: 68.5, m2: 47.7, tok: "426 tok" },
-        { name: "Contrastive ICL", m1: 67.1, m2: 49.5, tok: "511 tok" },
-        { name: "ProgDisc", m1: 71.1, m2: 3.7, tok: "507 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 88.8, m2: 85.9, tok: "14.8 tok", ours: true },
+        { name: "S2 Policy Only (Over-Refuses 86.6%)", m1: 65.8, m2: 86.2, tok: "441.5 tok" },
+        { name: "RAG Top-5", m1: 68.5, m2: 47.7, tok: "426.4 tok" },
+        { name: "Contrastive ICL", m1: 67.1, m2: 49.5, tok: "511.4 tok" },
+        { name: "ProgDisc", m1: 71.1, m2: 3.7, tok: "507.2 tok" },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 92.4, m2: 90.8, tok: "11.0 tok (−97%)", ours: true },
       ],
     },
     qwen15b: {
-      l1: "Stage 3 Mix", l2: "Cond-Stress",
+      title: "Zero-Retraining Portability — Qwen2-1.5B",
+      subtitle: "At 1.5B scale, every prompting strategy collapses to 0.0–0.9% Cond-Stress, yet plugging in EnMem keeps full enterprise reliability.",
+      badge: "ZERO RETRAINING · −97% TOK",
+      takeaway: "<strong>+86.0 pp Cond-Stress &amp; −97.5% prompt tokens:</strong> Even with a tiny 1.5B fallback LLM, EnMem sustains 93.3% Stage-3 and 86.9% Stress at 11.0 tokens.",
+      c0: "System-2 Method (Qwen2-1.5B)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cond-Stress Acc",
+      c3: "Avg Prompt Cost",
+      footnote: "Table 3 (3-seed S1-Distill, γ=0). Demonstrates true System-1 / System-2 decoupling down to edge-sized 1.5B LLMs.",
       rows: [
-        { name: "S2 Policy Only", m1: 48.3, m2: 0.9, tok: "442 tok" },
-        { name: "RAG Top-5", m1: 30.2, m2: 0.0, tok: "426 tok" },
-        { name: "Contrastive ICL", m1: 34.9, m2: 0.0, tok: "511 tok" },
-        { name: "ProgDisc", m1: 14.8, m2: 0.0, tok: "543 tok" },
-        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 88.8, m2: 77.4, tok: "14.8 tok", ours: true },
-      ],
-    },
-    semantic: {
-      l1: "Sem-Mix (Zero Regex)", l2: "Sem-Retained",
-      rows: [
-        { name: "Static + Literal Rule", m1: 18.6, m2: 95.0, tok: "0 tok" },
-        { name: "Static + Shifted ModalLR (FactorA)", m1: 81.8, m2: 94.0, tok: "QB 79.6%" },
-        { name: "Frozen + DLC (Kernel)", m1: 57.5, m2: 76.8, tok: "0 tok" },
-        { name: "Qwen3.8-100B (Contrastive ICL)", m1: 92.8, m2: 89.9, tok: "520 tok" },
-        { name: "Compiled EnMem Sym. 2× (37 ms)", m1: 89.3, m2: 92.8, tok: "QB 88.8%", ours: true },
-        { name: "Compiled EnMem Asym. (37 ms)", m1: 90.8, m2: 91.5, tok: "QB 90.4%", ours: true },
-      ],
-    },
-    vpevolve: {
-      l1: "Stage 3 Mixed Acc", l2: "Cov@5%Risk (Safety)",
-      rows: [
-        { name: "Static System 1 (1,226 Calibre Trials)", m1: 64.3, m2: 9.7, tok: "ECE 0.245" },
-        { name: "Frozen + DLC (Bleeds FRR 90.9%)", m1: 43.8, m2: 8.9, tok: "FRR 90.9%" },
-        { name: "DER++ (Unpurged · Stress 57.1%)", m1: 71.3, m2: 29.1, tok: "ECE 0.138" },
-        { name: "Naive Continual SFT", m1: 89.9, m2: 88.4, tok: "ECE 0.111" },
-        { name: "Naive SFT + TempScale (Same Logits)", m1: 89.9, m2: 88.0, tok: "ECE 0.097" },
-        { name: "Compiled EnMem (γ=0.25 · 37.3 ms)", m1: 90.3, m2: 90.3, tok: "ECE 0.054", ours: true },
-        { name: "Compiled EnMem (γ=0 · 37.1 ms)", m1: 87.6, m2: 86.0, tok: "ECE 0.071", ours: true },
+        { name: "S2 Policy Only", m1: 48.3, m2: 0.9, tok: "441.5 tok" },
+        { name: "RAG Top-5", m1: 30.2, m2: 0.0, tok: "426.4 tok" },
+        { name: "Contrastive ICL", m1: 34.9, m2: 0.0, tok: "511.4 tok" },
+        { name: "ProgDisc", m1: 14.8, m2: 0.0, tok: "543.4 tok" },
+        { name: "Compiled EnMem + S2 (τ=0.75)", m1: 93.3, m2: 86.9, tok: "11.0 tok (−97%)", ours: true },
       ],
     },
     litho_arena: {
-      l1: "Unseen very_dense Top-1 Hit", l2: "Live Calibre Feasible Rate",
+      title: "Litho-Arena: Online Physical Compilation & Matched Surrogates",
+      subtitle: "Frozen unseen very_dense benchmark (490 transitions, 74 candidate groups, zero case IDs) after 28.4 h / 15,274 real Calibre trials on 16 training layouts (Table 10).",
+      badge: "CLOSED-LOOP OPC · <20 ms",
+      takeaway: "<strong>Beats matched 15.3k surrogates &amp; improves all 4 unseen layouts live:</strong> 82.4% Top-1 Hit (Lin) / 73.0% (EV), lowest Regret 0.814; live closed-loop Calibre reaches 16.00 nm (+5.97 nm, 6.25% fail) vs. 17.63 nm (+4.34 nm, 18.8% fail) for standalone Qwen3.8-100B Actor (exploratory EV rule).",
+      c0: "Advisor / Matched Surrogate (15,274 Trials)",
+      l1: "Unseen Top-1 Hit (Lin)",
+      l2: "Unseen Top-1 Hit (EV)",
+      c3: "Top-1 Regret ↓ / Live",
+      footnote: "All surrogates train on the exact same 15,274 transitions (16 layouts). Tabular GBDT uses 78 hand-parsed numeric/SVD features (0.509 nm MAE); EnMem-VPE V4 operates end-to-end on raw SVRF diffs and leads Top-1 Hit and Regret. Linear live rule achieves 0.00% fail (48/48) at 17.81 nm; EV rule is transparently reported as exploratory post-hoc.",
       rows: [
-        { name: "Random / Unmodified Qwen3.8-100B Actor (17.63 nm)", m1: 44.4, m2: 81.3, tok: "+4.34 nm · 18.8% fail" },
-        { name: "Matched Neural Surrogate (BCE+MSE, 15.3k)", m1: 73.0, m2: 79.7, tok: "Regret 1.088" },
-        { name: "Matched Tabular GBDT Surrogate (78 feats)", m1: 78.4, m2: 89.6, tok: "Regret 0.848" },
-        { name: "+ EnMem-VPE V4 (28.4h · 16.00 nm · Exploratory EV)", m1: 82.4, m2: 93.8, tok: "+5.97 nm · 6.25% fail", ours: true },
+        { name: "Random Pick (Exact Analytical)", m1: 44.4, m2: 44.4, tok: "Regret 2.799" },
+        { name: "EnMem-VPE V0 (0 h · 2.3k Seed)", m1: 70.3, m2: 68.9, tok: "Regret 1.444 · Rank 68.9%", l2Override: "Rank Hit" },
+        { name: "Matched Neural Surrogate (BCE+MSE)", m1: 73.0, m2: 55.4, tok: "Regret 1.088" },
+        { name: "Matched Tabular GBDT (78 Parsed Feats)", m1: 78.4, m2: 64.9, tok: "Regret 0.848" },
+        { name: "EnMem-VPE V4 (28.4 h · End-to-End)", m1: 82.4, m2: 73.0, tok: "Regret 0.814 · 16.00 nm", ours: true },
       ],
     },
   };
 
+  const AUDIT_DATA = {
+    semantic: {
+      title: "BFCL-SemanticShift: Pragmatic Rules Without Regex Shortcuts",
+      subtitle: "Strips all literal quotes and confirmation keywords so rules depend purely on speaker commitment. Compares 435M local EnMem against literal rules, local 1.5B–7B LLMs, kernel editors, surface-cue shortcuts, and a 100B cloud LLM ceiling.",
+      badge: "PARETO AUDIT · 0 TOK · 19×↑",
+      takeaway: "<strong>98% of 100B cloud accuracy at 0 prompt tokens &amp; 19× speed:</strong> EnMem (37 ms) beats local Qwen2-1.5B (+51.3 pp) &amp; Mistral-7B (+34.9 pp), avoids Ungated ModalLR's 72.9% retention bleed, and leads Oracle-gated ModalLR by +15.6–18.8 pp on Allow and +9.2–10.8 pp on Quote-Balanced (QB) Mix.",
+      c0: "Method (Scale & Paradigm)",
+      l1: "Sem-Mix (Zero Regex)",
+      l2: "Sem-Allow (No False Refusal)",
+      c3: "Latency / Cost / Ret.",
+      footnote: "Verified 3-seed means (Table 4 &amp; Appendix E). Even with Oracle Factor-A gating, Static + ModalLR caps Allow at 69.3% and drops to 79.6% QB Mix vs. 90.4% QB Mix for EnMem (Asym.). EnMem (Sym. 2×) achieves #1 92.8% Retained (p = 0.049 vs. Naive SFT) with 89.3% Mix and 88.8% QB Mix.",
+      rows: [
+        { name: "Static + Literal Rule", m1: 18.6, m2: 0.0, tok: "0 tok · Regex fails" },
+        { name: "Qwen2-1.5B (Local LLM)", m1: 39.5, m2: 61.1, tok: "8.1% Refuse" },
+        { name: "Mistral-7B (Local LLM)", m1: 55.9, m2: 61.1, tok: "48.4% Refuse" },
+        { name: "Frozen + DLC (Kernel)", m1: 57.5, m2: 29.6, tok: "76.8% Ret." },
+        { name: "Static + ModalLR (Ungated Shortcut)", m1: 81.8, m2: 69.3, tok: "72.9% Ret. (bleeds)" },
+        { name: "Qwen3.8-100B ICL [100B Cloud Ceiling]", m1: 92.8, m2: 87.8, tok: "518 tok · 712 ms", ceiling: true },
+        { name: "Compiled EnMem (435M Local, Ours)", m1: 90.8, m2: 88.1, tok: "0 tok · 37 ms (19×↑)", ours: true },
+      ],
+    },
+    vpevolve: {
+      title: "VPEvolve-OPCShift: Real Calibre Replay Calibration & Safety",
+      subtitle: "1,226 real Calibre lithography trials across three seeds under evolving sign-off constraints (Table 5). Highlights why Brier compilation wins on calibration and selective safety even when raw accuracy saturates.",
+      badge: "CALIBRATION AUDIT · 2.1×↓ ECE",
+      takeaway: "<strong>2.1× lower calibration error &amp; #1 selective safety:</strong> Cuts Stage-3 ECE from 0.111 (Naive SFT) and 0.097 (TempScale) down to 0.054 while leading Cov@5%Risk at 90.3% in 37.3 ms — with zero 90.9% FRR kernel bleed.",
+      c0: "Continual Method (1,226 Calibre Trials)",
+      l1: "Stage-3 Mixed Acc",
+      l2: "Cov@5%Risk (Safety)",
+      c3: "S3 ECE ↓ (Calibration)",
+      footnote: "3-seed means (Table 5 &amp; Appendix F). Primary γ=0 EnMem also cuts S3 ECE 1.6× (0.071 vs. 0.111) at 87.6% S3 Acc, 86.0% Cov@5%Risk, and 99.8% OPC-CondStress in 37.1 ms.",
+      rows: [
+        { name: "Frozen + DLC (Kernel Bleed)", m1: 43.8, m2: 8.9, tok: "ECE 0.560 · 90.9% FRR" },
+        { name: "Static System 1", m1: 64.3, m2: 9.7, tok: "ECE 0.245" },
+        { name: "DER++ (Unpurged Replay)", m1: 71.3, m2: 29.1, tok: "ECE 0.138 · 57.1% Str." },
+        { name: "Naive Continual SFT", m1: 89.9, m2: 88.4, tok: "ECE 0.111" },
+        { name: "Naive SFT + TempScale", m1: 89.9, m2: 88.0, tok: "ECE 0.097" },
+        { name: "Compiled EnMem (γ=0.25 Distill., 37 ms)", m1: 90.3, m2: 90.3, tok: "ECE 0.054 (2.1×↓)", ours: true },
+      ],
+    },
+  };
+
+  function renderMetricCard(cfg, els) {
+    if (!cfg || !els.bars) return;
+    if (els.title) els.title.textContent = cfg.title;
+    if (els.subtitle) els.subtitle.textContent = cfg.subtitle;
+    if (els.badge) els.badge.textContent = cfg.badge;
+    if (els.takeaway) els.takeaway.innerHTML = cfg.takeaway;
+    if (els.footnote) els.footnote.innerHTML = cfg.footnote || "";
+
+    const headerHtml = `
+      <div class="sb-col-head" aria-hidden="true">
+        <span>${cfg.c0}</span>
+        <span>${cfg.l1}</span>
+        <span>${cfg.l2}</span>
+        <span class="sb-col-right">${cfg.c3}</span>
+      </div>
+    `;
+
+    const rowsHtml = cfg.rows.map((r) => {
+      const cls = r.ours ? "ours" : (r.ceiling ? "ceiling" : "");
+      const bar1 = r.ours ? C.mint : (r.ceiling ? "#7a6f6c" : C.sky);
+      const bar2 = r.ours ? C.mintStrong : (r.ceiling ? "#8a807d" : C.coral);
+      const label2 = r.l2Override || cfg.l2;
+      return `
+        <div class="sb-row ${cls}">
+          <div class="sb-name">${r.name}</div>
+          <div class="sb-metric">
+            <div class="sb-metric-head"><span>${cfg.l1}</span><b>${r.m1.toFixed(1)}%</b></div>
+            <div class="sb-track"><i style="width:${r.m1}%;background:${bar1}"></i></div>
+          </div>
+          <div class="sb-metric">
+            <div class="sb-metric-head"><span>${label2}</span><b>${r.m2.toFixed(1)}%</b></div>
+            <div class="sb-track"><i style="width:${r.m2}%;background:${bar2}"></i></div>
+          </div>
+          <div class="sb-tok">${r.tok}</div>
+        </div>
+      `;
+    }).join("");
+
+    els.bars.innerHTML = headerHtml + rowsHtml;
+  }
+
   const llmPicker = document.getElementById("llm-picker");
   const llmBtns = llmPicker ? Array.from(llmPicker.querySelectorAll("button")) : [];
-  const sbContainer = document.getElementById("switchboard-bars");
+  const sbEls = {
+    title: document.getElementById("sb-title"),
+    subtitle: document.getElementById("sb-subtitle"),
+    badge: document.getElementById("sb-badge"),
+    takeaway: document.getElementById("sb-takeaway"),
+    bars: document.getElementById("switchboard-bars"),
+    footnote: document.getElementById("sb-footnote"),
+  };
 
   function renderSwitchboard(key) {
-    const cfg = SWITCH_DATA[key];
     llmBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.llm === key)));
-    sbContainer.innerHTML = cfg.rows.map((r) => `
-      <div class="sb-row ${r.ours ? "ours" : ""}">
-        <div class="sb-name">${r.name}</div>
-        <div class="sb-metric">
-          <div class="sb-metric-head"><span>${cfg.l1}</span><b>${r.m1.toFixed(1)}%</b></div>
-          <div class="sb-track"><i style="width:${r.m1}%;background:${r.ours ? C.mint : C.sky}"></i></div>
-        </div>
-        <div class="sb-metric">
-          <div class="sb-metric-head"><span>${cfg.l2}</span><b>${r.m2.toFixed(1)}%</b></div>
-          <div class="sb-track"><i style="width:${r.m2}%;background:${r.ours ? C.mintStrong : C.coral}"></i></div>
-        </div>
-        <div class="sb-tok">${r.tok}</div>
-      </div>
-    `).join("");
+    renderMetricCard(SWITCH_DATA[key], sbEls);
   }
 
   llmBtns.forEach((b) => b.addEventListener("click", () => renderSwitchboard(b.dataset.llm)));
-  if (sbContainer) renderSwitchboard("qwen100b");
+  if (sbEls.bars) renderSwitchboard("main5");
+
+  const auditPicker = document.getElementById("audit-picker");
+  const auditBtns = auditPicker ? Array.from(auditPicker.querySelectorAll("button")) : [];
+  const auditEls = {
+    title: document.getElementById("audit-title"),
+    subtitle: document.getElementById("audit-subtitle"),
+    badge: document.getElementById("audit-badge"),
+    takeaway: document.getElementById("audit-takeaway"),
+    bars: document.getElementById("audit-bars"),
+    footnote: document.getElementById("audit-footnote"),
+  };
+
+  function renderAudit(key) {
+    auditBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.audit === key)));
+    renderMetricCard(AUDIT_DATA[key], auditEls);
+  }
+
+  auditBtns.forEach((b) => b.addEventListener("click", () => renderAudit(b.dataset.audit)));
+  if (auditEls.bars) renderAudit("semantic");
 
   /* =====================================================================
    * Interactive Silicon OPC Microscope (Real Calibre 5x5um GDS Polygons)
