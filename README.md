@@ -10,7 +10,7 @@
 <sup>1</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>2</sup>ZeroShot Co., Ltd
 
 [![Project Website](https://img.shields.io/badge/Website-3D%20Interactive%20Lab-8E3B46?style=flat-square)](https://true-litianyi.github.io/EnMem/)
-[![Hugging Face](https://img.shields.io/badge/Hugging_Face-EnMem--VPE--435M-A67C52?style=flat-square)](https://huggingface.co/Tianyihaha12138/EnMem-VPE-435M)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-EnMem--VPE--435M-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/Tianyihaha12138/EnMem-VPE-435M)
 [![License](https://img.shields.io/badge/License-Apache_2.0-4E7B6D?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 
 <br>
