@@ -7,8 +7,8 @@
   <title>EnMem — Experience as Intuitive Encoder Memory</title>
   <link rel="icon" type="image/svg+xml" href="assets/enmem-logo.svg">
   <link rel="apple-touch-icon" href="assets/enmem-logo.png">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script type="module" src="scenes3d.js?v=10"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script type="module" src="scenes3d.js?v=11"></script>
 </head>
 <body>
   <header class="mast wrap">
@@ -33,8 +33,7 @@
         <h1 id="hero-title">EnMem</h1>
         <p class="hero-subtitle">Experience as Intuitive Encoder Memory<br>via Dual-Layer Compilation</p>
         <p class="lede">
-          Becoming an expert takes more than flipping through a bigger handbook. Today's LLM agents still re-read rules in prompts on every turn—or bake history straight into weights that cannot cleanly erase outdated habits or judge their own uncertainty.
-          <strong>EnMem separates rule editing from fast execution</strong>: keeping an editable Explicit Bank for surgical auditing and purging, while compiling active rules into a compact <code>435M</code> Brier-calibrated cross-encoder scoring actions in <strong>20–39 ms</strong> with zero prompt tokens.
+          Instead of flipping through prompts or baking mutable rules into opaque weights, <strong>EnMem separates rule editing from fast execution</strong>—compiling active records from an editable Explicit Bank into a <code>435M</code> Brier-calibrated encoder scoring actions in <strong>20–39 ms</strong> (0 prompt tokens).
         </p>
         <p class="authors">
           <span>Tianyi Li<sup>1,2</sup></span>
@@ -67,7 +66,7 @@
           </div>
         </div>
         <div class="hero-3d-caption" id="hero-3d-caption">
-          <strong>Auto-Cycle:</strong> Queries stream into the 435M compiled cross-encoder; confident decisions resolve locally (sage, 39 ms) while ambiguous edge cases escalate to any swappable System-2 LLM (bronze).
+          <strong>Auto-Cycle:</strong> 435M compiled encoder resolves confident calls locally (sage, 39 ms) and escalates edge cases to any System-2 LLM (bronze).
         </div>
       </div>
     </section>
@@ -75,24 +74,24 @@
     <!-- Concise Insight Banner + 3 Core Principles -->
     <section class="wrap" aria-label="Core insight and design">
       <div class="insight-banner">
-        <strong>Core Insight:</strong> Action selection does not require regenerating rules from scratch—it only needs to compare a few candidate choices in one calibrated pass. Keeping rule auditing outside neural weights lets an agent cross out stale habits cleanly and compile active knowledge into fast, dependable intuition.
+        <strong>Core Insight:</strong> Action selection only needs to compare candidate options in one calibrated pass—so keeping rule auditing outside neural weights lets an agent cross out stale rules cleanly and recompile.
       </div>
 
       <dl class="method-pillars">
         <div>
-          <dt>Layer 1A · Editable Explicit Bank (𝓔)</dt>
-          <dd>Stores verified interaction logs outside neural weights so obsolete permissions can be deactivated in place (<code>active ← False</code>) via metadata or an automated auditor.</dd>
-          <small>Revising memory means updating the log—never erasing shared tools blindly.</small>
+          <dt>Layer 1A · Explicit Bank (𝓔)</dt>
+          <dd>Auditable log outside weights; outdated permissions deactivate in place (<code>active ← False</code>).</dd>
+          <small>Edit rules cleanly without touching shared weights.</small>
         </div>
         <div>
-          <dt>Layer 1B · Transient Fast Channel (𝓕 → ∅)</dt>
-          <dd>Absorbs immediate online surprises in <code>&lt;1 ms</code> via residual cosine keys, then flushes completely (<code>𝓕 ← ∅</code>) right after periodic consolidation.</dd>
-          <small>Prevents radial patch spillover onto valid neighbor calls.</small>
+          <dt>Layer 1B · Fast Channel (𝓕 → ∅)</dt>
+          <dd>Absorbs online errors in <code>&lt;1 ms</code> via cosine keys, then flushes (<code>𝓕 ← ∅</code>) upon compilation.</dd>
+          <small>Stops radial spillover onto valid neighbor tools.</small>
         </div>
         <div>
-          <dt>Layer 2 · Brier Intuition &amp; Gate (f<sub>θ</sub>, τ)</dt>
-          <dd>Compiles active records via bounded-gradient Brier scoring into one <code>435M</code> encoder—serving both <strong>Mode 2a</strong> routing across 5 LLMs and <strong>Mode 2b</strong> silicon OPC ranking.</dd>
-          <small>39.1 ms gating (−92% tokens) · &lt;20 ms OPC scoring · calibrated uncertainty.</small>
+          <dt>Layer 2 · Brier Encoder (f<sub>θ</sub>, τ)</dt>
+          <dd><code>435M</code> cross-encoder for <strong>Mode 2a</strong> 5-LLM gating (<code>39.1 ms</code>) and <strong>Mode 2b</strong> silicon OPC (<code>&lt;20 ms</code>).</dd>
+          <small>Calibrated confidence · −92% prompt tokens.</small>
         </div>
       </dl>
 
@@ -101,11 +100,11 @@
         <div class="drawer-grid">
           <figure>
             <img src="assets/fig_page1_teaser.png" loading="lazy" alt="Figure 1 paradigm contrast for agent procedural memory.">
-            <figcaption>Figure 1 — Contrasting handbook retrieval, generative memory models, and EnMem's dual-layer compiled intuition.</figcaption>
+            <figcaption>Figure 1 — Handbook retrieval vs. generative memory models vs. EnMem's dual-layer compiled intuition.</figcaption>
           </figure>
           <figure>
             <img src="assets/fig_method_overview.png" loading="lazy" alt="Figure 2 EnMem dual-layer compile-and-flush architecture.">
-            <figcaption>Figure 2 — Dual-layer loop linking Layer-1 auditing and transient patching with Brier compilation, flushing, and both Mode 2a / 2b execution.</figcaption>
+            <figcaption>Figure 2 — Dual-layer loop: Layer-1 auditing, periodic Brier compilation &amp; flush, and Mode 2a / 2b execution.</figcaption>
           </figure>
         </div>
       </details>
@@ -117,8 +116,7 @@
         <p class="eyebrow">01 / INTERACTIVE 3D DECISION MANIFOLD</p>
         <h2>Watch radial patches bleed—and Brier compilation carve clean intuition.</h2>
         <p>
-          Same-tool conditional shifts place confirmed calls and unconfirmed risky calls right beside one another.
-          Orbit the live 3D decision probability surface below, hover individual held-out queries from <code>RequestPayment(*)</code>, and drag <strong>Gate τ</strong> to watch ambiguous borderline calls lift smoothly toward System 2 while confident decisions settle onto fast local plateaus.
+          Orbit the 3D probability surface for <code>RequestPayment(*)</code>, hover held-out queries, and drag <strong>Gate τ</strong> to watch uncertain edge cases lift toward System 2.
         </p>
       </div>
 
@@ -126,7 +124,7 @@
         <div class="experience-head">
           <div>
             <h3>3D Compile-and-Flush Probability Surface p<sub>refuse</sub>(x, z)</h3>
-            <p>Drag to orbit · Scroll to zoom · Hover points for real <code>BFCL-CondShift</code> verdicts · Scrub τ to adjust escalation corridor.</p>
+            <p>Drag to orbit · Hover points for held-out verdicts · Scrub τ</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="wf3d-play" aria-pressed="true">Pause Cycle</button>
@@ -177,16 +175,15 @@
         <p class="eyebrow">02 / 3D SILICON LITHOGRAPHY STAGE (MODE 2b · LITHO-ARENA)</p>
         <h2>From conversational rules to nanometer-scale closed-loop silicon OPC.</h2>
         <p>
-          Without putting raw simulation logs into prompts, compiling <code>15,274</code> Calibre trials into <strong>EnMem-VPE-435M</strong> turns the same encoder into an offline physical intuition advisor (<code>&lt;20 ms</code>).
-          Inspect real extruded 3D Calibre 2022.2 GDS strata from <code>metal_03_hs2</code> (5×5 µm optical-halo clip) and sweep the 3D laser wiper blade between <strong>Baseline R0 (21.25 nm MaxEPE)</strong> and <strong>EnMem-VPE V4 (3.56 nm, 0 MRC)</strong>.
+          Compiled from <code>15,274</code> Calibre trials with zero logs in prompts. Sweep <code>metal_03_hs2</code> between <strong>Baseline R0 (21.25 nm)</strong> and <strong>EnMem V4 (3.56 nm)</strong>.
         </p>
       </div>
 
       <div class="experience-card">
         <div class="experience-head opc-head">
           <div>
-            <h3>Interactive 3D GDS Wafer &amp; Photomask Extrusion (Real Calibre Polygons)</h3>
-            <p>Orbit around floating bronze OPC masks &amp; sage SRAFs above printed wafer contours · Explode layers or sweep wiper.</p>
+            <h3>Interactive GDS Wafer &amp; Photomask View (Real Calibre Polygons)</h3>
+            <p>Top GDS view · Toggle layers or Explode 3D · Drag wiper</p>
           </div>
           <div class="opc-presets" id="opc3d-modes">
             <button type="button" data-opc-mode="sweep" aria-pressed="true">Auto Sweep</button>
@@ -238,7 +235,7 @@
         <p class="eyebrow">03 / QUANTITATIVE EVIDENCE &amp; OPEN-SOURCE SUITE</p>
         <h2>Inspect every benchmark, ablation, and operating boundary.</h2>
         <p>
-          Full multi-seed tables, Proposition 3.1 calibration sliders, held-out execution traces, five-LLM portability switchboards, and exact failure boundaries now live cleanly on our dedicated Experiments page.
+          Full multi-seed tables, Proposition 3.1 calibration curves, execution traces, and our open-source suite.
         </p>
       </div>
 
@@ -247,7 +244,7 @@
           <div>
             <h3>Experiments, Calibration Lab &amp; Traces</h3>
             <p style="margin-top:8px;">
-              Compare EnMem interactively against <code>RAG-Top5</code>, <code>Frozen+DLC</code>, <code>DER++</code>, <code>Focal</code>, <code>Naive SFT</code>, and <code>Naive+TempScale</code> across five random seeds, five LLM families (1.5B–100B), zero-regex <code>BFCL-SemanticShift</code>, and closed-loop <code>Litho-Arena</code>—with honest discussion of where simple baselines stay competitive.
+              Compare EnMem interactively against <code>RAG-Top5</code>, <code>Frozen+DLC</code>, <code>DER++</code>, <code>Focal</code>, and <code>Naive+TempScale</code> across five seeds, five LLMs (1.5B–100B), and closed-loop <code>Litho-Arena</code>.
             </p>
           </div>
           <div class="portal-stats">
@@ -265,7 +262,7 @@
           <div>
             <h3>Open-Source Code &amp; <code>EnMem-VPE-435M</code></h3>
             <p style="margin-top:8px;">
-              Includes the installable <code>enmem</code> package, audit/routing unit suite, <code>20</code> sanitized FreePDK45 GDS+<code>R0.svrf</code> layouts, and <code>EnMem-VPE-435M</code> (<code>V0</code>/<code>V2</code>/<code>V4</code> <code>.safetensors</code>) ready to test offline via <code>play_calibre_closed_loop.py --dry-run</code> or live against your licensed Calibre toolchain.
+              Includes the <code>enmem</code> package, unit suite, <code>20</code> FreePDK45 GDS+<code>R0.svrf</code> layouts, and <code>EnMem-VPE-435M</code> weights (<code>V0</code>/<code>V2</code>/<code>V4</code>) ready for dry-run or live Calibre rollout.
             </p>
           </div>
           <div class="hero-actions" style="margin-top:0;">

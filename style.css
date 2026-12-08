@@ -621,19 +621,29 @@ nav a[aria-current="page"]::after {
 .drawer-grid {
   margin-top: 16px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 18px;
   align-items: start;
+}
+.drawer-grid--2up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .drawer-single { margin-top: 16px; }
 .figure-drawer figure {
   background: #ffffff;
   border: 1px solid var(--line-soft);
   border-radius: 8px;
-  padding: 14px;
+  padding: 16px;
   color: var(--ink);
 }
-.figure-drawer figure img { margin: 0 auto; }
+.figure-drawer figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+  height: auto;
+  margin: 0 auto;
+}
 .figure-drawer figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
 
 /* BibTeX */
@@ -811,7 +821,7 @@ nav a[aria-current="page"]::after {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero, .lab-grid, .drawer-grid, .opc-stage-grid, .portal-grid { grid-template-columns: 1fr; }
+  .hero, .lab-grid, .drawer-grid, .drawer-grid--2up, .opc-stage-grid, .portal-grid { grid-template-columns: 1fr; }
   .opc-readout-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding: 30px 0 24px; min-height: auto; }
   .hero-art, .hero-3d-wrap { height: 380px; }

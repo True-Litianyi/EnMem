@@ -7,8 +7,8 @@
   <title>Experiments &amp; Results — EnMem</title>
   <link rel="icon" type="image/svg+xml" href="assets/enmem-logo.svg">
   <link rel="apple-touch-icon" href="assets/enmem-logo.png">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="app.js?v=11" defer></script>
 </head>
 <body>
   <header class="mast wrap">
@@ -31,8 +31,8 @@
     <section class="wrap" style="padding:42px 0 24px;">
       <p class="eyebrow">QUANTITATIVE BENCHMARKS · LEAKAGE-FREE FIVE-SEED &amp; SILICON EVALUATIONS</p>
       <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);color:var(--mint);line-height:1.08;">Experiments &amp; Operating Boundaries</h1>
-      <p class="lede" style="max-width:74ch;margin-top:12px;">
-        Full multi-seed evidence across conversational conditional shifts (<code>BFCL-CondShift</code>), zero-regex pragmatic shifts (<code>BFCL-SemanticShift</code>), offline lithography replay (<code>VPEvolve-OPCShift</code>), and online closed-loop silicon optimization (<code>Litho-Arena</code>). Return to the <a href="index.html" style="color:var(--mint);font-weight:700;text-decoration:underline;">3D Overview Homepage</a> anytime.
+      <p class="lede" style="max-width:68ch;margin-top:12px;">
+        Multi-seed benchmarks on <code>BFCL-CondShift</code>, <code>BFCL-SemanticShift</code>, <code>VPEvolve-OPCShift</code>, and closed-loop <code>Litho-Arena</code>. Back to <a href="index.html" style="color:var(--mint);font-weight:700;text-decoration:underline;">3D Overview</a>.
       </p>
     </section>
 
@@ -49,7 +49,7 @@
         <p class="eyebrow">01 / FIVE-SEED MAIN, LLM PORTABILITY &amp; LITHO-ARENA</p>
         <h2>Zero-retraining portability &amp; surrogate comparisons.</h2>
         <p>
-          Switch across five matched seeds, five System-2 LLMs swapped without retraining a single encoder weight, zero-regex pragmatic shifts, and closed-loop silicon OPC.
+          Switch across five seeds, five zero-retrain System-2 LLMs, pragmatic shifts, and closed-loop silicon OPC.
         </p>
       </div>
 
@@ -83,7 +83,7 @@
         <div class="experience-head">
           <div>
             <h3 id="audit-title">BFCL-SemanticShift: Pragmatic Rules Without Regex Shortcuts</h3>
-            <p id="audit-subtitle">Removes literal quotes and confirmation keywords. Local 435M EnMem reaches ~96%–98% of 100B cloud-LLM pragmatic Mix accuracy at 0 prompt tokens and 19× speed while outperforming 1.5B–7B LLMs and surface-cue shortcuts.</p>
+            <p id="audit-subtitle">Removes literal quotes and keywords—matching ~96%–98% of 100B LLM pragmatic accuracy at 0 prompt tokens and 19× speed.</p>
           </div>
           <span class="chip-mono" id="audit-badge">PARETO AUDIT · 0 TOK</span>
         </div>
@@ -119,8 +119,7 @@
         <p class="eyebrow">02 / CALIBRATION THEORY &amp; GATE LAB</p>
         <h2>Scalar T trade-offs—and selective gate calibration.</h2>
         <p>
-          Proposition 3.1 proves a sufficient condition where scalar temperature <em>T</em> trades stationary calibration against shifted overconfidence (&Delta;<sub>ret</sub>(1)&nbsp;&le;&nbsp;0).
-          Drag the controls below to inspect Proposition 3.1 alongside EnMem’s verified 5-seed selective gate <em>τ</em> curve.
+          Inspect Proposition 3.1's global temperature trade-off alongside EnMem's 5-seed selective gate curve.
         </p>
       </div>
 
@@ -189,7 +188,7 @@
         <p class="eyebrow">03 / QUALITATIVE TRACES</p>
         <h2>Side-by-side held-out <code>BFCL-CondShift</code> execution traces.</h2>
         <p>
-          Compare <code>RAG-Top5</code>, <code>ProgDisc-Rule</code>, <code>Frozen+DLC</code>, and compiled EnMem across valid neighbor calls, shifted refusals, and Seed-42 failure cases.
+          Compare <code>RAG-Top5</code>, <code>ProgDisc-Rule</code>, <code>Frozen+DLC</code>, and EnMem on held-out queries.
         </p>
       </div>
 
@@ -233,7 +232,7 @@
         <p class="eyebrow">04 / 2D PRECISION SILICON OPC MICROSCOPE</p>
         <h2>Inspect exact micrometer contours across the full 20×15 µm layout.</h2>
         <p class="section-lede">
-          Complementing the <a href="index.html#opc-3d" style="color:var(--mint);font-weight:700;text-decoration:underline;">3D Silicon Stage on the homepage</a>, use the micrometer drafting canvas below to drag the glowing <code>5×5 µm</code> window over the full <code>20×15 µm</code> Metal1 chip, pan &amp; zoom to <code>200 nm</code> resolution, and wipe Baseline R0 (<code>21.25 nm</code>) against EnMem (<code>3.56 nm</code>).
+          Drag the <code>5×5 µm</code> window over the <code>20×15 µm</code> Metal1 chip and wipe R0 (<code>21.25 nm</code>) vs. EnMem (<code>3.56 nm</code>).
         </p>
       </div>
 
@@ -301,7 +300,7 @@
 
       <details class="figure-drawer">
         <summary>Inspect publication OPC diagram (Figure 7) &amp; SemanticShift Pareto plot</summary>
-        <div class="drawer-grid">
+        <div class="drawer-grid drawer-grid--2up">
           <figure>
             <img src="assets/fig_opc_visual.png" loading="lazy" alt="Real Calibre OPC lithography visualization on metal_03_hs2.">
             <figcaption>Figure 7 — Real Calibre 2022.2 GDS visualization on metal_03_hs2: Baseline R0 (21.25 nm) vs. EnMem optimized (3.56 nm, 0 MRC).</figcaption>
