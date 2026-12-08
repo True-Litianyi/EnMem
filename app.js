@@ -675,7 +675,7 @@
       l1: "Stage-3 Mixed Acc",
       l2: "Full-Stream Cov@5%Risk",
       c3: "Retained · Shift Stability",
-      footnote: "All numbers are 5-seed means (Table 1 &amp; Table 7). EnMem ties Naive SFT on isolated Stress (80.2% vs. 80.2%; Naive+TempScale gets better Stress ECE 0.100 vs. 0.155) while leading Retained (+2.1 pp), CandOvl (88.9% vs. 82.4%), Stage-3 Mix (89.5% vs. 87.0%), and Full-Stream Cov@5%Risk (91.8% vs. 86.1%).",
+      footnote: "All numbers are 5-seed means (Table 1 &amp; Table 11). EnMem ties Naive SFT on isolated Stress (80.2% vs. 80.2%; Naive+TempScale gets better Stress ECE 0.100 vs. 0.155) while leading Retained (+2.1 pp), CandOvl (88.9% vs. 82.4%), Stage-3 Mix (89.5% vs. 87.0%), Full-Stream Acc (91.7% vs. 89.4%), and Full-Stream Cov@5%Risk (91.8% vs. 86.1%).",
       rows: [
         { name: "Frozen + DLC (Kernel Only)", m1: 68.3, m2: 52.0, tok: "69.5% Ret. · 73.7% FRR" },
         { name: "GRACE-Codebook (Scoped KV)", m1: 77.0, m2: 61.7, tok: "90.3% Ret. · 12.7% Str." },
@@ -822,7 +822,7 @@
       l1: "Sem-Mix (Zero Regex)",
       l2: "Sem-Allow (No False Refusal)",
       c3: "Latency / Cost / Ret.",
-      footnote: "Verified 3-seed means (Table 4 &amp; Appendix E). Sym. 2× achieves 89.3% Mix / 88.8% QB / #1 92.8% Ret.; Asym. reaches 90.8% Mix / 90.4% QB / 91.5% Ret. Naive SFT (91.4% Mix, 91.2% Ret.) and DER++ (91.7% Mix, 92.6% Ret.) perform comparably since SemanticShift lacks single-tool collisions.",
+      footnote: "Verified 3-seed means (Table 4 &amp; Appendix D). Sym. 2× achieves 89.3% Mix / 88.8% QB / #1 92.8% Ret.; Asym. reaches 90.8% Mix / 90.4% QB / 91.5% Ret. Naive SFT (91.4% Mix, 91.2% Ret.) and DER++ (91.7% Mix, 92.6% Ret.) perform comparably since SemanticShift lacks single-tool collisions.",
       rows: [
         { name: "Static + Literal Rule", m1: 18.6, m2: 0.0, tok: "0 tok · Regex fails" },
         { name: "Qwen2-1.5B (Local LLM)", m1: 39.5, m2: 61.1, tok: "8.1% Refuse" },
@@ -835,14 +835,14 @@
     },
     vpevolve: {
       title: "VPEvolve-OPCShift: Real Calibre Replay Calibration & Safety",
-      subtitle: "1,226 real Calibre lithography trials across three seeds under evolving sign-off constraints (Table 5, λ=0.1, |D_anc|=250). Highlights why Brier compilation wins on calibration and selective ranking even when Stress saturates.",
+      subtitle: "1,226 real Calibre lithography trials across three seeds under evolving sign-off constraints (Tables 6 &amp; 15, λ=0.1, |D_anc|=250). Highlights why Brier compilation wins on calibration and selective ranking even when Stress saturates.",
       badge: "CALIBRATION AUDIT · 2.1×↓ ECE",
       takeaway: "<strong>2.1× lower calibration error &amp; #1 selective ranking:</strong> Cuts Stage-3 ECE from 0.111 (Naive SFT) and 0.097 (TempScale) down to 0.054 while leading Cov@5%Risk at 90.3% in 37.3 ms — with zero 90.9% FRR kernel bleed.",
       c0: "Continual Method (1,226 Calibre Trials)",
       l1: "Stage-3 Mixed Acc",
       l2: "Cov@5%Risk (Safety)",
       c3: "S3 ECE ↓ (Calibration)",
-      footnote: "3-seed means (Table 5 &amp; Appendix F, λ=0.1, |D_anc|=250). Primary γ=0 EnMem also cuts S3 ECE 1.6× (0.071 vs. 0.111) at 87.6% S3 Acc, 86.0% Cov@5%Risk, and 99.8% OPC-CondStress in 37.1 ms.",
+      footnote: "3-seed means (Tables 6 &amp; 15, Appendix G, λ=0.1, |D_anc|=250). Primary γ=0 EnMem also cuts S3 ECE 1.6× (0.071 vs. 0.111) at 87.6% S3 Acc, 86.0% Cov@5%Risk, and 99.8% OPC-CondStress in 37.1 ms.",
       rows: [
         { name: "Frozen + DLC (Kernel Bleed)", m1: 43.8, m2: 8.9, tok: "ECE 0.560 · 90.9% FRR" },
         { name: "Static System 1", m1: 64.3, m2: 9.7, tok: "ECE 0.245" },
