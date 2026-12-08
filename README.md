@@ -10,6 +10,7 @@
 <sup>1</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>2</sup>ZeroShot Co., Ltd
 
 [![Project Page](https://img.shields.io/badge/Project_Page-EnMem-7D3540.svg)](https://true-litianyi.github.io/EnMem/)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-EnMem--VPE--435M-A67C52.svg)](https://huggingface.co/Tianyihaha12138/EnMem-VPE-435M)
 [![License](https://img.shields.io/badge/License-Apache_2.0-4E7B6D.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
 
@@ -135,6 +136,12 @@ HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 enmem-continual \
 ### 3. Playing with `EnMem-VPE-435M` + Your Own Commercial Calibre
 
 > **Licensing Notice**: Commercial EDA binaries (Calibre), `license.dat`, and optical process models are **not** distributed in this repository. Only FreePDK45 GDS layout windows and sanitized SVRF templates (`@LITHO_MODEL_ROOT@` placeholders) are included. See [docs/cookbook/litho_arena.md](docs/cookbook/litho_arena.md).
+
+Download the compiled `435M` weights from [Hugging Face (`Tianyihaha12138/EnMem-VPE-435M`)](https://huggingface.co/Tianyihaha12138/EnMem-VPE-435M):
+
+```bash
+hf download Tianyihaha12138/EnMem-VPE-435M --local-dir checkpoints
+```
 
 ```python
 from enmem.litho_vpe import EnMemVPEAdvisor, serialize_candidate

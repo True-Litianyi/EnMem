@@ -1,3 +1,16 @@
+---
+license: apache-2.0
+base_model: microsoft/deberta-v3-large
+pipeline_tag: text-classification
+tags:
+  - eda
+  - opc
+  - lithography
+  - continual-learning
+  - calibration
+  - brier-score
+---
+
 # EnMem-VPE-435M Checkpoints
 
 Black-box compiled physical OPC intuition encoders (`microsoft/deberta-v3-large`, `435M`, `bfloat16` `.safetensors`).
@@ -16,7 +29,7 @@ Full SHA256 checksums and metric dictionaries are stored in [`checkpoints/manife
 ## Downloading Weights
 
 ```bash
-huggingface-cli download True-Litianyi/EnMem-VPE-435M --local-dir checkpoints
+hf download Tianyihaha12138/EnMem-VPE-435M --local-dir checkpoints
 ```
 
 Or pass a local `.safetensors` / Hugging Face repo identifier directly to `EnMemVPEAdvisor`:
@@ -38,5 +51,5 @@ python scripts/export_vpe_weights.py --src-dir /path/to/pt_dir --out-dir checkpo
 Maintainer upload to Hugging Face Hub:
 
 ```bash
-huggingface-cli upload True-Litianyi/EnMem-VPE-435M checkpoints/
+hf upload-large-folder Tianyihaha12138/EnMem-VPE-435M checkpoints/ --repo-type model
 ```

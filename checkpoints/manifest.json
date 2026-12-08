@@ -1,6 +1,6 @@
 {
   "schema": "enmem.vpe.checkpoints/1",
-  "hf_repo_hint": "True-Litianyi/EnMem-VPE-435M",
+  "hf_repo_hint": "Tianyihaha12138/EnMem-VPE-435M",
   "backbone": "microsoft/deberta-v3-large",
   "checkpoints": [
     {
