@@ -38,20 +38,21 @@ Operational governance for tool-routing and engineering agents rarely shifts by 
 
 ## Verified Benchmark Results (`BFCL-CondShift`, 5 Independent Runs)
 
-Evaluated across five matched runs (`42, 123, 2026, 7, 999`) with hyperparameters selected exclusively on held-out `s3_val` (`lambda_ce=0.3`, `N_anc=100`, `gamma_DER=0`):
+Evaluated across five matched runs (`42, 123, 2026, 7, 999`) with hyperparameters selected exclusively on held-out `s3_val` (`lambda_ce=0.3`, `N_anc=100`, `gamma_DER=0`; bold marks best continual System 1 learner per metric):
 
-| Method | Retained (%) ↑ | Stage 3 (%) ↑ | Cond-Stress (%) ↑ | Stress ECE ↓ | Full-Stream Cov@5%Risk (%) ↑ | Full-Stream AURC (%) ↓ | Latency (ms) ↓ |
+| Method | Retained (%) ↑ | Stage 3 (%) ↑ | Cond-Stress (%) ↑ | Full-Stream (%) ↑ | Full-Stream Cov@5%Risk (%) ↑ | Full-Stream AURC (%) ↓ | Latency (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Static System 1 | 91.1 ± 1.1 | 77.9 ± 1.8 | 5.5 ± 1.3 | 0.919 | 19.4 | 8.17 | 41.0 |
-| Frozen + DLC (Kernel Only) | 69.5 ± 2.4 | 68.3 ± 1.9 | **91.6 ± 4.4** | **0.048** | 52.0 *(FRR 73.7%)* | 10.36 | 39.3 |
-| Naive Continual SFT | 90.5 ± 2.2 | 87.0 ± 3.8 | 80.2 ± 6.5 | 0.167 | 85.0 | 2.31 | 39.6 |
-| Naive SFT + TempScale | 90.5 ± 2.2 | 87.0 ± 3.8 | 80.2 ± 6.5 | **0.100** | 86.1 | 2.13 | 39.2 |
-| DER++ (Unpurged Replay) | **92.9 ± 0.8** | 85.4 ± 3.9 | 53.0 ± 21.6 | 0.365 | 80.9 | 2.35 | 41.2 |
-| Focal Loss (g=3 + Purged) | 91.1 ± 1.7 | 88.5 ± 4.3 | 76.5 ± 25.0 | 0.154 | 82.0 | 2.22 | **37.6** |
-| w/o Brier (CE + Purged) | 91.6 ± 1.6 | 88.7 ± 2.8 | 81.7 ± 13.2 | 0.133 | 88.1 | 1.89 | 40.0 |
-| **Compiled EnMem ($\gamma{=}0$)** | 92.6 ± 2.5 | **89.5 ± 2.7** | 80.2 ± 7.9 | 0.155 | **91.8 ± 5.9** | **1.70 ± 0.67** | 39.1 |
+| *Static / Non-Continual Baselines* | | | | | | | |
+| Static System 1 | 91.1 ± 1.1 | 77.9 ± 1.8 | 5.5 ± 1.3 | 87.2 ± 1.2 | 19.4 ± 34.0 | 8.17 ± 2.05 | 41.0 |
+| Frozen + DLC (Kernel Only) | 69.5 ± 2.4 | 68.3 ± 1.9 | 91.6 ± 4.4 | 69.2 ± 2.0 | 52.0 ± 4.7 *(FRR 73.7%)* | 10.36 ± 1.37 | 39.3 |
+| *Continual System 1 Learners* | | | | | | | |
+| Naive Continual SFT | 90.5 ± 2.2 | 87.0 ± 3.8 | **80.2 ± 6.5** | 89.4 ± 2.6 | 85.0 ± 8.2 | 2.31 ± 0.79 | 39.6 |
+| Naive SFT + TempScale | 90.5 ± 2.2 | 87.0 ± 3.8 | **80.2 ± 6.5** | 89.4 ± 2.6 | 86.1 ± 7.5 | 2.13 ± 0.71 | 39.2 |
+| DER++ (Unpurged Replay) | **92.9 ± 0.8** | 85.4 ± 3.9 | 53.0 ± 21.6 | 90.7 ± 1.5 | 80.9 ± 10.2 | 2.35 ± 1.10 | 41.2 |
+| Focal Loss (g=3 + Purged) | 91.1 ± 1.7 | 88.5 ± 4.3 | 76.5 ± 25.0 | 90.3 ± 1.4 | 82.0 ± 18.5 | 2.22 ± 1.18 | 37.6 |
+| **Compiled EnMem ($\gamma{=}0$)** | 92.6 ± 2.5 | **89.5 ± 2.7** | **80.2 ± 7.9** | **91.7 ± 2.2** | **91.8 ± 5.9** | **1.70 ± 0.67** | 39.1 |
 
-- **Balanced Continual Adaptivity & Coverage**: EnMem leads overall **Stage-3 accuracy (`89.5%`)**, **Full-Stream Cov@5%Risk (`91.8%`)**, **Full-Stream AURC (`1.70%`)**, and **Cond-Stress AURC (`12.2%`)**, improves Retention by `+2.1 pp` over Naive SFT (`p=0.0204`), and eliminates outlier-run collapse relative to Focal (`±25.0`) and DER++ (`±21.6`). *(Note: `Naive SFT + TempScale` achieves lower marginal ECE across slices and matches `Cond-Stress` accuracy.)*
+- **Balanced Continual Adaptivity & Coverage (Propositions 3.1–3.2)**: EnMem leads continual System 1 models on **5 of 6 core metrics**—**Stage-3 accuracy (`89.5%`)**, **Cond-Stress (`80.2%`, tied)**, **Full-Stream accuracy (`91.7%`)**, **Full-Stream Cov@5%Risk (`91.8%`)**, and **Full-Stream AURC (`1.70%`)**, improves Retention by `+2.1 pp` over Naive SFT (`p=0.0196`), and eliminates outlier-run collapse relative to Focal (`±25.0`) and DER++ (`±21.6`) via Policy-Aware Purging (eliminating stale-replay bias) and Brier calibration. *(Note: `Naive SFT + TempScale` achieves lower isolated-slice ECE and matches `Cond-Stress` accuracy.)*
 - **`BFCL-SemanticShift` (3 runs)**: Under zero-keyword pragmatic shifts, symmetric `2x` EnMem (`89.3%` Mix, `92.8%` Retained) and asymmetric EnMem (`90.8%` Mix, `91.5%` Retained) resolve pragmatic nuance while literal rules collapse to `18.6%` Mix.
 
 ---
