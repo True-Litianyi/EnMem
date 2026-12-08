@@ -777,21 +777,37 @@
       ],
     },
     litho_arena: {
-      title: "Litho-Arena: Online Physical Compilation & Matched Surrogates",
-      subtitle: "Frozen unseen very_dense benchmark (490 transitions, 74 candidate groups, zero case IDs) after 28.4 h / 15,274 real Calibre trials on 16 training layouts (Table 10).",
-      badge: "CLOSED-LOOP OPC · <20 ms",
-      takeaway: "<strong>Beats matched 15.3k surrogates &amp; improves all 4 unseen layouts live:</strong> 82.4% Top-1 Hit (Lin) / 73.0% (EV), lowest Regret 0.814; live closed-loop Calibre reaches 16.00 nm (+5.97 nm, 6.25% fail) vs. 17.63 nm (+4.34 nm, 18.8% fail) for standalone Qwen3.8-100B Actor (exploratory EV rule).",
+      title: "Litho-Arena: Offline Physical Compilation & Matched Surrogates",
+      subtitle: "Frozen unseen very_dense benchmark (490 transitions, 74 candidate groups, zero case IDs) after 28.4 h / 15,274 real Calibre trials on 16 training layouts (Table 16).",
+      badge: "OFFLINE OOD · <20 ms",
+      takeaway: "<strong>Beats matched 15.3k surrogates (82.4% Top-1 Hit):</strong> End-to-end EnMem-VPE V4 leads neural (73.0%) and 78-feature Tabular GBDT (78.4%) with lowest Regret 0.814—see the <strong>Litho-Arena 40R</strong> tab for the 480-run closed-loop showdown.",
       c0: "Advisor / Matched Surrogate (15,274 Trials)",
       l1: "Unseen Top-1 Hit (Lin)",
       l2: "Unseen Top-1 Hit (EV)",
       c3: "Top-1 Regret ↓ / Live",
-      footnote: "All surrogates train on the exact same 15,274 transitions (16 layouts). Tabular GBDT uses 78 hand-parsed numeric/SVD features (0.509 nm MAE); EnMem-VPE V4 operates end-to-end on raw SVRF diffs and leads Top-1 Hit and Regret. Linear live rule achieves 0.00% fail (48/48) at 17.81 nm; EV rule is transparently reported as exploratory post-hoc.",
+      footnote: "All surrogates train on the exact same 15,274 transitions (16 layouts). Tabular GBDT uses 78 hand-parsed numeric/SVD features (0.509 nm MAE); EnMem-VPE V4 operates end-to-end on raw SVRF diffs and leads Top-1 Hit and Regret.",
       rows: [
         { name: "Random Pick (Exact Analytical)", m1: 44.4, m2: 44.4, tok: "Regret 2.799" },
         { name: "EnMem-VPE V0 (0 h · 2.3k Seed)", m1: 70.3, m2: 68.9, tok: "Regret 1.444 · Rank 68.9%", l2Override: "Rank Hit" },
         { name: "Matched Neural Surrogate (BCE+MSE)", m1: 73.0, m2: 55.4, tok: "Regret 1.088" },
         { name: "Matched Tabular GBDT (78 Parsed Feats)", m1: 78.4, m2: 64.9, tok: "Regret 0.848" },
-        { name: "EnMem-VPE V4 (28.4 h · End-to-End)", m1: 82.4, m2: 73.0, tok: "Regret 0.814 · 16.00 nm", ours: true },
+        { name: "EnMem-VPE V4 (28.4 h · End-to-End)", m1: 82.4, m2: 73.0, tok: "Regret 0.814 · 14.74 nm @20r", ours: true },
+      ],
+    },
+    litho_40r: {
+      title: "Litho-Arena 40R: Matched Closed-Loop Calibre Showdown (480 Runs)",
+      subtitle: "Extended 40-round full-window Calibre trajectories across all four locked unseen very_dense layouts (R0 = 21.97 nm; Tables 8 & 17).",
+      badge: "40R CLOSED-LOOP · 25%↓ RUNS",
+      takeaway: "<strong>10+ rounds faster &amp; 40% fewer fails:</strong> EnMem V4 leads Actor Only (−2.80 nm) and 78-feat GBDT (−0.61 nm) at t=20 (14.74 nm, 5.0% fail), beats Actor@40 by t=30 (13.85 vs. 13.94 nm), and matches GBDT asymptotically at t=40 (13.83 vs. 13.77 nm) with zero feature engineering.",
+      c0: "Matched Rollout Arm (R0 = 21.97 nm)",
+      l1: "Mid-Run Gain @ t=20",
+      l2: "Final Gain @ t=40",
+      c3: "Cum. Fail Rate (20r / 40r)",
+      footnote: "Bar widths plot % MaxEPE reduction relative to R0=21.97 nm (max ~37% at the global-knob plateau); exact MaxEPE in parentheses. All arms share the identical frozen Qwen3.8-100B SVRF proposer.",
+      rows: [
+        { name: "Actor Only (100B LLM)", m1: 20.1, m1Text: "17.55 nm (+4.42)", m2: 36.5, m2Text: "13.94 nm (+8.03)", tok: "11.3% / 12.5% fail" },
+        { name: "Actor + Tabular GBDT (78 feat., EV)", m1: 30.1, m1Text: "15.35 nm (+6.61)", m2: 37.3, m2Text: "13.77 nm (+8.20)", tok: "11.3% / 7.5% fail" },
+        { name: "Actor + EnMem V4 (0 feat., EV)", m1: 32.9, m1Text: "14.74 nm (+7.22)", m2: 37.1, m2Text: "13.83 nm (+8.14)", tok: "5.0% / 7.5% fail · #1 @20r", ours: true },
       ],
     },
   };
@@ -860,15 +876,17 @@
       const bar1 = r.ours ? C.mint : (r.ceiling ? "#7a6f6c" : C.sky);
       const bar2 = r.ours ? C.mintStrong : (r.ceiling ? "#8a807d" : C.coral);
       const label2 = r.l2Override || cfg.l2;
+      const m1Disp = r.m1Text || `${r.m1.toFixed(1)}%`;
+      const m2Disp = r.m2Text || `${r.m2.toFixed(1)}%`;
       return `
         <div class="sb-row ${cls}">
           <div class="sb-name">${r.name}</div>
           <div class="sb-metric">
-            <div class="sb-metric-head"><span>${cfg.l1}</span><b>${r.m1.toFixed(1)}%</b></div>
+            <div class="sb-metric-head"><span>${cfg.l1}</span><b>${m1Disp}</b></div>
             <div class="sb-track"><i style="width:${r.m1}%;background:${bar1}"></i></div>
           </div>
           <div class="sb-metric">
-            <div class="sb-metric-head"><span>${label2}</span><b>${r.m2.toFixed(1)}%</b></div>
+            <div class="sb-metric-head"><span>${label2}</span><b>${m2Disp}</b></div>
             <div class="sb-track"><i style="width:${r.m2}%;background:${bar2}"></i></div>
           </div>
           <div class="sb-tok">${r.tok}</div>

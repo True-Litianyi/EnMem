@@ -7,8 +7,8 @@
   <title>Experiments &amp; Results — EnMem</title>
   <link rel="icon" type="image/svg+xml" href="assets/enmem-logo.svg">
   <link rel="apple-touch-icon" href="assets/enmem-logo.png">
-  <link rel="stylesheet" href="style.css?v=11">
-  <script src="app.js?v=11" defer></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
   <header class="mast wrap">
@@ -40,7 +40,7 @@
       <div><dt>Unaffected Retention</dt><dd>92.6% <span>± 2.5%</span></dd><small>5-seed · +2.1 pp vs. Naive SFT (p=0.0196)</small></div>
       <div><dt>Stage-3 Mixed Acc</dt><dd>89.5% <span>± 2.7%</span></dd><small>#1 learned · 80.2% ± 7.9% Cond-Stress</small></div>
       <div><dt>Full-Stream Cov@5%</dt><dd>91.8% <span>1.70% AURC</span></dd><small>vs. 85.0%–86.1% SFT / 80.9% DER++</small></div>
-      <div><dt>Litho-Arena (V4)</dt><dd>82.4% <span>Top-1 Hit</span></dd><small>16.00 vs 17.63 nm live Calibre (4/4 unseen)</small></div>
+      <div><dt>Litho-Arena (V4)</dt><dd>82.4% <span>Top-1 Hit</span></dd><small>14.74 nm @20r (5% fail) · 10r↑ vs LLM</small></div>
     </section>
 
     <!-- ==================== BENCHMARK SWITCHBOARDS ==================== -->
@@ -71,6 +71,7 @@
           <button type="button" data-llm="qwen7b" aria-pressed="false">Qwen2-7B</button>
           <button type="button" data-llm="qwen15b" aria-pressed="false">Qwen2-1.5B</button>
           <button type="button" data-llm="litho_arena" aria-pressed="false">Litho-Arena (V4)</button>
+          <button type="button" data-llm="litho_40r" aria-pressed="false">Litho-Arena 40R</button>
         </div>
 
         <div class="sb-takeaway" id="sb-takeaway"></div>
@@ -102,8 +103,8 @@
         <summary>Inspect Litho-Arena scaling (Figure 6) &amp; 5-seed frontier / KDE separation (Figure 4)</summary>
         <div class="drawer-grid">
           <figure>
-            <img src="assets/fig_litho_arena_scaling.png" loading="lazy" alt="Litho-Arena black-box intuition scaling V0 to V4 and live full-window Calibre on unseen very_dense layouts.">
-            <figcaption>Figure 6 — Online continual compilation (28.4 h, 15,274 real Calibre trials on 16 layouts) raises unseen OOD Top-1 hit from 70.3% to 82.4% and improves all four unseen very_dense layouts in exploratory closed-loop Calibre evaluation (16.00 vs. 17.63 nm).</figcaption>
+            <img src="assets/fig_litho_arena_scaling.png" loading="lazy" alt="Litho-Arena offline OOD scaling V0 to V4 and 40-round closed-loop Calibre convergence comparing Actor Only, GBDT, and EnMem V4.">
+            <figcaption>Figure 6 — (a) Compilation over 28.4 h (15,274 Calibre trials, 16 train layouts) lifts unseen Top-1 hit from 70.3% to 82.4%. (b) Matched 40-round closed-loop showdown (480 Calibre runs): EnMem V4 reaches 14.74 nm at t=20 (−2.80 nm vs. Actor, 5.0% fail), beats Actor@40 by t=30, and matches 78-feature GBDT at t=40 (13.83 vs. 13.77 nm).</figcaption>
           </figure>
           <figure>
             <img src="assets/fig_main_v2.png" loading="lazy" alt="Five-seed frontier and mirror KDE confidence separation plot.">
