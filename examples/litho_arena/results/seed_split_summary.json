@@ -1,0 +1,47 @@
+{
+  "train_16": {
+    "rows": 2262,
+    "unique_cases": 16,
+    "qfail_rate": 0.1852,
+    "strong_imp_rate": 0.1636,
+    "total_groups": 975,
+    "groups_ge_2": 363,
+    "nontrivial_ranking_groups": 302
+  },
+  "eval_unseen_4": {
+    "rows": 490,
+    "unique_cases": 4,
+    "qfail_rate": 0.1469,
+    "strong_imp_rate": 0.1857,
+    "total_groups": 240,
+    "groups_ge_2": 94,
+    "nontrivial_ranking_groups": 74
+  },
+  "train_cases": [
+    "metal1-27-very_sparse-x0-y400",
+    "metal1-29-very_sparse-x760-y620",
+    "metal1-31-sparse-x380-y340",
+    "metal1-34-sparse-x180-y420",
+    "metal1-36-medium-x540-y180",
+    "metal1-40-medium-x380-y240",
+    "metal1-44-dense-x20-y740",
+    "metal1-45-dense-x680-y540",
+    "poly-02-very_sparse-x140-y0",
+    "poly-05-very_sparse-x280-y580",
+    "poly-06-sparse-x480-y440",
+    "poly-10-sparse-x420-y560",
+    "poly-12-medium-x500-y260",
+    "poly-14-medium-x360-y440",
+    "poly-19-dense-x240-y480",
+    "poly-20-dense-x420-y700"
+  ],
+  "unseen_cases": [
+    "metal1-47-very_dense-x80-y220",
+    "metal1-50-very_dense-x640-y360",
+    "poly-21-very_dense-x640-y20",
+    "poly-22-very_dense-x800-y80"
+  ],
+  "skipped_stats": {
+    "dedup_skipped": 537
+  }
+}

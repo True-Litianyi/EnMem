@@ -1,0 +1,35 @@
+{
+  "tag": "V4",
+  "arena_hours": 28.39,
+  "train_rows_total": 15274,
+  "train_files": [
+    "<ARENA_ROOT>",
+    "<ARENA_ROOT>",
+    "<ARENA_ROOT>",
+    "<ARENA_ROOT>",
+    "<ARENA_ROOT>"
+  ],
+  "train_wall_s": 1224.4,
+  "unseen_4_metrics": {
+    "n_eval": 490,
+    "n_nontrivial_groups": 74,
+    "fail_auroc": 0.8811,
+    "fail_brier": 0.0847,
+    "fail_ece": 0.0318,
+    "imp_auroc": 0.7514,
+    "imp_brier": 0.1228,
+    "imp_ece": 0.0656,
+    "delta_spearman_all": 0.3649,
+    "delta_spearman_feas": 0.434,
+    "delta_mae_feas_nm": 0.641,
+    "util_spearman_reward": 0.4543,
+    "group_top1_hit_util": 0.8243,
+    "group_top1_hit_rank": 0.7838,
+    "group_top1_hit_random": 0.4444,
+    "group_top1_regret_util": 0.814,
+    "group_top1_regret_random": 2.799,
+    "group_top1_fail_rate_util": 0.0541,
+    "group_top1_fail_rate_random": 0.2113,
+    "group_ndcg3": 0.9262
+  }
+}

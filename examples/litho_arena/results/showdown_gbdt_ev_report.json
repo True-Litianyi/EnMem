@@ -1,0 +1,39 @@
+{
+  "gbdt_ev": {
+    "mean_r0_epe_nm": 21.968,
+    "mean_final_epe_nm": 13.944,
+    "mean_gain_nm": 8.024,
+    "mean_fail_rate": 0.0833,
+    "mean_wall_s": 1959.9,
+    "per_case": {
+      "metal_09": {
+        "r0_nm": 27.493,
+        "final_nm": 13.087,
+        "gain_nm": 14.406,
+        "fail_rate": 0.0833,
+        "wall_s": 2362.8
+      },
+      "metal_10": {
+        "r0_nm": 24.619,
+        "final_nm": 12.945,
+        "gain_nm": 11.674,
+        "fail_rate": 0.0833,
+        "wall_s": 2357.4
+      },
+      "poly_09": {
+        "r0_nm": 17.691,
+        "final_nm": 14.696,
+        "gain_nm": 2.996,
+        "fail_rate": 0.0833,
+        "wall_s": 1530.3
+      },
+      "poly_10": {
+        "r0_nm": 18.069,
+        "final_nm": 15.048,
+        "gain_nm": 3.021,
+        "fail_rate": 0.0833,
+        "wall_s": 1588.9
+      }
+    }
+  }
+}

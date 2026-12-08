@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "mean_r0_epe_nm": 21.968,
+    "mean_final_epe_nm": 17.629,
+    "mean_gain_nm": 4.339,
+    "mean_fail_rate": 0.1875,
+    "per_case": {
+      "metal_09": {
+        "r0_nm": 27.493,
+        "final_nm": 21.52,
+        "gain_nm": 5.973,
+        "fail_rate": 0.25
+      },
+      "metal_10": {
+        "r0_nm": 24.619,
+        "final_nm": 20.149,
+        "gain_nm": 4.47,
+        "fail_rate": 0.1667
+      },
+      "poly_09": {
+        "r0_nm": 17.691,
+        "final_nm": 13.6,
+        "gain_nm": 4.091,
+        "fail_rate": 0.25
+      },
+      "poly_10": {
+        "r0_nm": 18.069,
+        "final_nm": 15.248,
+        "gain_nm": 2.821,
+        "fail_rate": 0.0833
+      }
+    }
+  },
+  "dlec_v4_ev": {
+    "mean_r0_epe_nm": 21.968,
+    "mean_final_epe_nm": 16.002,
+    "mean_gain_nm": 5.966,
+    "mean_fail_rate": 0.0625,
+    "per_case": {
+      "metal_09": {
+        "r0_nm": 27.493,
+        "final_nm": 16.245,
+        "gain_nm": 11.248,
+        "fail_rate": 0.0833
+      },
+      "metal_10": {
+        "r0_nm": 24.619,
+        "final_nm": 19.173,
+        "gain_nm": 5.446,
+        "fail_rate": 0.0833
+      },
+      "poly_09": {
+        "r0_nm": 17.691,
+        "final_nm": 13.391,
+        "gain_nm": 4.3,
+        "fail_rate": 0.0833
+      },
+      "poly_10": {
+        "r0_nm": 18.069,
+        "final_nm": 15.2,
+        "gain_nm": 2.869,
+        "fail_rate": 0.0
+      }
+    }
+  },
+  "dlec_v2_ev": {
+    "mean_r0_epe_nm": 21.968,
+    "mean_final_epe_nm": 17.643,
+    "mean_gain_nm": 4.325,
+    "mean_fail_rate": 0.1042,
+    "per_case": {
+      "metal_09": {
+        "r0_nm": 27.493,
+        "final_nm": 27.149,
+        "gain_nm": 0.345,
+        "fail_rate": 0.1667
+      },
+      "metal_10": {
+        "r0_nm": 24.619,
+        "final_nm": 15.414,
+        "gain_nm": 9.205,
+        "fail_rate": 0.0
+      },
+      "poly_09": {
+        "r0_nm": 17.691,
+        "final_nm": 12.791,
+        "gain_nm": 4.9,
+        "fail_rate": 0.0833
+      },
+      "poly_10": {
+        "r0_nm": 18.069,
+        "final_nm": 15.22,
+        "gain_nm": 2.849,
+        "fail_rate": 0.1667
+      }
+    }
+  },
+  "dlec_v0_ev": {
+    "mean_r0_epe_nm": 21.968,
+    "mean_final_epe_nm": 20.691,
+    "mean_gain_nm": 1.277,
+    "mean_fail_rate": 0.1042,
+    "per_case": {
+      "metal_09": {
+        "r0_nm": 27.493,
+        "final_nm": 27.408,
+        "gain_nm": 0.085,
+        "fail_rate": 0.0833
+      },
+      "metal_10": {
+        "r0_nm": 24.619,
+        "final_nm": 23.409,
+        "gain_nm": 1.21,
+        "fail_rate": 0.1667
+      },
+      "poly_09": {
+        "r0_nm": 17.691,
+        "final_nm": 15.1,
+        "gain_nm": 2.591,
+        "fail_rate": 0.1667
+      },
+      "poly_10": {
+        "r0_nm": 18.069,
+        "final_nm": 16.848,
+        "gain_nm": 1.221,
+        "fail_rate": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "tag": "V0",
+  "arena_hours": 0.0,
+  "train_rows_total": 2262,
+  "train_files": [
+    "<ARENA_ROOT>"
+  ],
+  "train_wall_s": 335.3,
+  "unseen_4_metrics": {
+    "n_eval": 490,
+    "n_nontrivial_groups": 74,
+    "fail_auroc": 0.8953,
+    "fail_brier": 0.0853,
+    "fail_ece": 0.0586,
+    "imp_auroc": 0.5849,
+    "imp_brier": 0.1483,
+    "imp_ece": 0.057,
+    "delta_spearman_all": 0.2773,
+    "delta_spearman_feas": 0.1996,
+    "delta_mae_feas_nm": 0.699,
+    "util_spearman_reward": 0.3705,
+    "group_top1_hit_util": 0.7027,
+    "group_top1_hit_rank": 0.6892,
+    "group_top1_hit_random": 0.4444,
+    "group_top1_regret_util": 1.444,
+    "group_top1_regret_random": 2.799,
+    "group_top1_fail_rate_util": 0.0541,
+    "group_top1_fail_rate_random": 0.2113,
+    "group_ndcg3": 0.9083
+  }
+}

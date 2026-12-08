@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enmem"
+version = "0.2.0"
+description = "EnMem: Experience as Intuitive Encoder Memory via Dual-Layer Compilation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Tianyi Li", email = "lity2024@shanghaitech.edu.cn"},
+  {name = "Wenxuan Dong", email = "dongwx2025@shanghaitech.edu.cn"},
+  {name = "Nan Wang"},
+  {name = "Donger Luo"},
+  {name = "Hao Geng", email = "genghao@shanghaitech.edu.cn"},
+]
+keywords = [
+  "agents",
+  "continual-learning",
+  "encoder-memory",
+  "calibration",
+  "brier-score",
+  "system1-system2",
+  "computational-lithography",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+  "torch>=2.1.0",
+  "transformers>=4.40.0",
+  "numpy>=1.24.0",
+  "scipy>=1.11.0",
+  "scikit-learn>=1.3.0",
+  "safetensors>=0.4.0",
+  "huggingface-hub>=0.24.0",
+]
+
+[project.optional-dependencies]
+litho = [
+  "klayout>=0.29.0",
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.4.0",
+]
+viz = [
+  "matplotlib>=3.8.0",
+]
+
+[project.urls]
+Homepage = "https://true-litianyi.github.io/EnMem/"
+Repository = "https://github.com/True-Litianyi/EnMem"
+Documentation = "https://github.com/True-Litianyi/EnMem/tree/main/docs"
+
+[project.scripts]
+enmem-continual = "benchmarks.tasks.run_continual:main"
+enmem-transfer = "benchmarks.tasks.run_transfer:main"
+enmem-sawtooth = "benchmarks.tasks.run_sawtooth:main"
+enmem-semantic-shift = "benchmarks.tasks.run_semantic_shift:main"
+enmem-stage4-reversal = "benchmarks.tasks.run_stage4_reversal:main"
+enmem-build-semantic-shift = "benchmarks.dataset.build_semantic_shift:main"
+enmem-gate-metrics = "benchmarks.metrics.evaluate_gate:main"
+enmem-vpevolve-gateshift = "benchmarks.tasks.run_vpevolve_gateshift:main"
+enmem-vpe-server = "enmem.litho_vpe.server:main"
+
+[tool.setuptools.packages.find]
+include = ["enmem*", "benchmarks*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
