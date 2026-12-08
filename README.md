@@ -6,7 +6,7 @@
 
 **Separating Rule Editing from Fast Calibrated Execution via Dual-Layer Experience Compilation**
 
-*Tianyi Li<sup>1,2</sup>, Wenxuan Dong<sup>1</sup>, Nan Wang<sup>1,2</sup>, Donger Luo<sup>1</sup>, Xinyun Zhang<sup>1†</sup>, Hao Geng<sup>1†</sup>*  
+*Tianyi Li<sup>1,2</sup>, Wenxuan Dong<sup>1</sup>, Nan Wang<sup>1,2</sup>, Donger Luo<sup>1</sup>, Xinyun Zhang<sup>1</sup>, Hao Geng<sup>1†</sup>*  
 <sup>1</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>2</sup>ZeroShot Co., Ltd
 
 [![Project Website](https://img.shields.io/badge/Website-3D%20Interactive%20Lab-8E3B46?style=flat-square)](https://true-litianyi.github.io/EnMem/)
