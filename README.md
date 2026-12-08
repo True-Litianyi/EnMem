@@ -6,7 +6,7 @@
 
 **From Explicit Rules to Calibrated Intuition: Dual-Layer Experience Compilation for Decoupled Domain Agents**
 
-*Tianyi Li<sup>1,2</sup>, Wenxuan Dong<sup>1</sup>, Nan Wang<sup>1,2</sup>, Donger Luo<sup>1</sup>, Xinyun Zhang<sup>1†</sup>, Hao Geng<sup>1†</sup>*  
+*Tianyi Li<sup>1,2</sup>, Wenxuan Dong<sup>1</sup>, Nan Wang<sup>1,2</sup>, Donger Luo<sup>1</sup>, Xinyun Zhang<sup>1</sup>, Hao Geng<sup>1†</sup>*  
 <sup>1</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>2</sup>ZeroShot Co., Ltd
 
 [![Project Page](https://img.shields.io/badge/Project_Page-EnMem-7D3540.svg)](https://true-litianyi.github.io/EnMem/)
